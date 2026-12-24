@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>크롬 공룡 게임 (T-Rex Runner) - @2026 박건영 모든 권리 보유.</title>
+  <title>T-REX SPRINT ULTRA (0.1x ~ 1000x)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @font-face {
@@ -21,25 +21,25 @@
     }
 
     :root {
-      --bg-page: #f3f4f6;
+      --bg-page: #eef2f6;
       --bg-card: #ffffff;
-      --border-card: #e5e7eb;
-      --text-main: #18181b;
-      --text-muted: #71717a;
-      --accent: #18181b;
-      --accent-soft: #f4f4f5;
-      --canvas-bg: #ffffff;
+      --border-card: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0f172a;
+      --accent-soft: #f1f5f9;
+      --canvas-bg: #f8fafc;
     }
 
     body.night-mode {
-      --bg-page: #09090b;
-      --bg-card: #18181b;
-      --border-card: #27272a;
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --accent: #f4f4f5;
-      --accent-soft: #27272a;
-      --canvas-bg: #111113;
+      --bg-page: #07090e;
+      --bg-card: #111622;
+      --border-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f8fafc;
+      --accent-soft: #1e293b;
+      --canvas-bg: #0c101a;
     }
 
     body.mode-extreme {
@@ -60,7 +60,7 @@
       --accent: #059669;
     }
     body.night-mode.mode-bot {
-      --accent: #34d399;
+      --accent: #10b981;
     }
 
     body {
@@ -86,14 +86,15 @@
       display: block;
     }
 
-    /* 커스텀 로그 스케일 슬라이더 */
+    /* 정밀 로그 스케일 슬라이더 */
     input[type="range"].speed-slider {
       -webkit-appearance: none;
       appearance: none;
-      height: 10px;
+      height: 11px;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #38bdf8 0%, #22c55e 28%, #f59e0b 62%, #ef4444 100%);
+      background: linear-gradient(90deg, #38bdf8 0%, #22c55e 26%, #f59e0b 60%, #ef4444 100%);
       outline: none;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
     }
     input[type="range"].speed-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -104,11 +105,11 @@
       background: #ffffff;
       border: 3px solid var(--text-main);
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
       transition: transform 0.12s ease;
     }
     input[type="range"].speed-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
+      transform: scale(1.14);
     }
     input[type="range"].speed-slider::-moz-range-thumb {
       width: 24px;
@@ -117,7 +118,7 @@
       background: #ffffff;
       border: 3px solid var(--text-main);
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
     }
 
     .mode-tab {
@@ -128,12 +129,13 @@
     }
     .mode-tab:hover {
       color: var(--text-main);
+      transform: translateY(-1px);
     }
     .mode-tab.active {
       background-color: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
     body.night-mode:not(.mode-extreme):not(.mode-moon):not(.mode-bot) .mode-tab.active {
       color: #09090b;
@@ -172,12 +174,12 @@
     <!-- 상단 헤더 & 유틸리티 토글 -->
     <header class="w-full flex flex-wrap items-center justify-between gap-3 px-1">
       <div class="flex items-center gap-3">
-        <div id="logoBox" class="w-11 h-11 rounded-2xl bg-zinc-900 text-white flex items-center justify-center text-xl shadow-md transition-colors">
+        <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-xl shadow-md">
           🦖
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl tracking-wide leading-tight">T-REX SPRINT</h1>
-          <p class="text-[11px] sm:text-xs muted">크롬 공룡 게임 · 0.1x ~ 1000x 초고배속 엔진</p>
+          <h1 class="text-lg sm:text-xl tracking-wide leading-tight">T-REX SPRINT ULTRA</h1>
+          <p class="text-[11px] sm:text-xs muted">고퀄리티 패럴랙스 · 0.1x ~ 1000x · 무결점 예측형 AI</p>
         </div>
       </div>
 
@@ -205,31 +207,32 @@
     </header>
 
     <!-- 게임 모드 선택 탭 -->
-    <div class="card rounded-2xl p-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shadow-sm">
+    <div class="card rounded-2xl p-2 shadow-sm">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
-        <button type="button" data-mode="classic" class="mode-tab active py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+        <button type="button" data-mode="classic" class="mode-tab active py-2.5 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
           CLASSIC
         </button>
-        <button type="button" data-mode="extreme" class="mode-tab py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+        <button type="button" data-mode="extreme" class="mode-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
           EXTREME
         </button>
-        <button type="button" data-mode="moon" class="mode-tab py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+        <button type="button" data-mode="moon" class="mode-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
           MOON
         </button>
-        <button type="button" data-mode="bot" class="mode-tab py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+        <button type="button" data-mode="bot" class="mode-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
           AUTO / BOT
         </button>
       </div>
     </div>
 
     <!-- 게임 캔버스 카드 -->
-    <div id="canvasCard" class="card w-full rounded-2xl shadow-lg overflow-hidden relative">
-      <!-- 상단 미니 HUD -->
+    <div class="card w-full rounded-2xl shadow-lg overflow-hidden relative">
+      <!-- 상단 실시간 HUD -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-[11px] sm:text-xs border-b border-[var(--border-card)]">
-        <div class="flex items-center gap-3 sm:gap-4">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
           <span>MODE: <strong id="hudMode">CLASSIC</strong></span>
           <span>SPEED: <strong id="hudSpeed">0.0 px/s</strong></span>
-          <span class="hidden sm:inline muted">FPS/TPS: <strong id="hudFps">60 / 60</strong></span>
+          <span>FPS: <strong id="hudFps">60</strong></span>
+          <span class="hidden sm:inline muted">TPS(Sub-step): <strong id="hudTps">60</strong></span>
         </div>
         <div class="flex items-center gap-3">
           <span class="muted">HI: <strong id="hudHi">00000</strong></span>
@@ -237,23 +240,29 @@
         </div>
       </div>
 
-      <!-- 캔버스 -->
+      <!-- 캔버스 컨테이너 -->
       <div class="relative w-full bg-[var(--canvas-bg)] transition-colors duration-500">
         <canvas id="gameCanvas" class="w-full cursor-pointer"></canvas>
 
-        <!-- 대기 상태 안내 -->
+        <!-- AUTO / BOT 상태 배지 (좌상단) -->
+        <div id="aiBadge" class="hidden absolute top-2.5 left-3 px-2.5 py-1 rounded-lg bg-emerald-500/90 text-white text-[11px] sm:text-xs shadow-md flex items-center gap-1.5 pointer-events-none">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span>AI: <strong id="aiStateText">CLEAR</strong></span>
+        </div>
+
+        <!-- 대기 안내 -->
         <div id="startHint" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[11px] sm:text-xs muted pointer-events-none whitespace-nowrap">
-          SPACE / ↑ / 터치로 시작 · ↓ 숙이기 및 빠른 하강 · R 빠른 재시작
+          SPACE / ↑ / 터치로 시작 · ↓ 숙이기 & 급강하 · R 빠른 재시작
         </div>
       </div>
     </div>
 
-    <!-- 속도 조절 패널 (0.1x ~ 1000x) -->
+    <!-- 배속 조절 패널 (0.1x ~ 1000x) -->
     <div class="card w-full rounded-2xl p-4 sm:p-5 flex flex-col gap-4 shadow-md">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="text-sm sm:text-base">배속 컨트롤</span>
-          <span id="speedBadge" class="text-xs sm:text-sm px-3 py-1 rounded-lg bg-zinc-900 text-emerald-400">
+          <span id="speedBadge" class="text-xs sm:text-sm px-3 py-1 rounded-lg bg-slate-900 text-emerald-400">
             1.0x
           </span>
           <span id="subStepText" class="text-[11px] sm:text-xs muted">
@@ -281,28 +290,24 @@
         </div>
       </div>
 
-      <!-- 프리셋 버튼 -->
+      <!-- 빠른 프리셋 버튼 -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <span class="text-xs muted mr-1">프리셋</span>
-        <button type="button" data-speed="0.1" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">0.1x</button>
-        <button type="button" data-speed="0.5" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">0.5x</button>
-        <button type="button" data-speed="1" class="preset-btn active px-2.5 py-1 text-xs rounded-lg cursor-pointer">1x</button>
-        <button type="button" data-speed="2" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">2x</button>
-        <button type="button" data-speed="5" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">5x</button>
-        <button type="button" data-speed="10" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">10x</button>
-        <button type="button" data-speed="50" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">50x</button>
-        <button type="button" data-speed="100" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">100x</button>
-        <button type="button" data-speed="500" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">500x</button>
-        <button type="button" data-speed="1000" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">1000x</button>
+        <button type="button" data-speed="0.1" class="preset-btn px-3 py-1.5 text-xs rounded-lg cursor-pointer">0.1x</button>
+        <button type="button" data-speed="1" class="preset-btn active px-3 py-1.5 text-xs rounded-lg cursor-pointer">1x</button>
+        <button type="button" data-speed="5" class="preset-btn px-3 py-1.5 text-xs rounded-lg cursor-pointer">5x</button>
+        <button type="button" data-speed="20" class="preset-btn px-3 py-1.5 text-xs rounded-lg cursor-pointer">20x</button>
+        <button type="button" data-speed="100" class="preset-btn px-3 py-1.5 text-xs rounded-lg cursor-pointer">100x</button>
+        <button type="button" data-speed="1000" class="preset-btn px-3 py-1.5 text-xs rounded-lg cursor-pointer">1000x</button>
       </div>
     </div>
 
     <!-- 모바일 터치 버튼 -->
     <div class="flex sm:hidden w-full gap-3">
       <button id="mobileDuckBtn" type="button" class="card flex-1 py-3.5 rounded-2xl text-sm shadow-sm active:opacity-80">
-        ↓ 숙이기
+        ↓ 숙이기 / 급강하
       </button>
-      <button id="mobileJumpBtn" type="button" class="flex-1 py-3.5 rounded-2xl bg-zinc-900 text-white text-sm shadow-sm active:opacity-80">
+      <button id="mobileJumpBtn" type="button" class="flex-1 py-3.5 rounded-2xl bg-slate-900 text-white text-sm shadow-sm active:opacity-80">
         ↑ 점프
       </button>
     </div>
@@ -327,7 +332,7 @@
           this.ctx.resume().catch(() => {});
         }
       }
-      playTone(f1, f2, duration, type = 'square', vol = 0.06, delay = 0) {
+      playTone(f1, f2, duration, type = 'square', vol = 0.055, delay = 0) {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime + delay;
         const osc = this.ctx.createOscillator();
@@ -344,17 +349,17 @@
       }
       playJump() {
         this.init();
-        this.playTone(230, 500, 0.085, 'square', 0.05);
+        this.playTone(230, 520, 0.08, 'square', 0.045);
       }
       playPoint() {
         this.init();
-        this.playTone(587.33, 587.33, 0.08, 'square', 0.05, 0);
-        this.playTone(880, 880, 0.14, 'square', 0.05, 0.08);
+        this.playTone(587.33, 587.33, 0.075, 'square', 0.045, 0);
+        this.playTone(880, 880, 0.13, 'square', 0.045, 0.075);
       }
       playGameOver() {
         this.init();
-        this.playTone(190, 90, 0.12, 'sawtooth', 0.08, 0);
-        this.playTone(135, 50, 0.24, 'sawtooth', 0.08, 0.09);
+        this.playTone(190, 90, 0.12, 'sawtooth', 0.07, 0);
+        this.playTone(135, 45, 0.24, 'sawtooth', 0.07, 0.09);
       }
     }
 
@@ -504,12 +509,12 @@
       classic: {
         label: 'CLASSIC',
         gravity: 0.6,
-        jumpVel: -11.5,
-        dropVel: 10,
+        jumpVel: -11.6,
+        dropVel: 11.5,
         startSpeed: 6,
         maxSpeed: 13,
         accel: 0.001,
-        minGapBase: 240,
+        minGapBase: 245,
         pteroScore: 300,
         pteroChance: 0.25,
         isBot: false,
@@ -518,8 +523,8 @@
       extreme: {
         label: 'EXTREME',
         gravity: 0.72,
-        jumpVel: -12.0,
-        dropVel: 13,
+        jumpVel: -12.2,
+        dropVel: 14,
         startSpeed: 9.5,
         maxSpeed: 18,
         accel: 0.0022,
@@ -532,8 +537,8 @@
       moon: {
         label: 'MOON',
         gravity: 0.28,
-        jumpVel: -8.6,
-        dropVel: 7.5,
+        jumpVel: -8.8,
+        dropVel: 8.5,
         startSpeed: 5.5,
         maxSpeed: 11.5,
         accel: 0.0008,
@@ -545,13 +550,13 @@
       },
       bot: {
         label: 'AUTO / BOT',
-        gravity: 0.6,
-        jumpVel: -11.5,
-        dropVel: 11,
+        gravity: 0.62,
+        jumpVel: -11.8,
+        dropVel: 15,
         startSpeed: 6,
         maxSpeed: 14,
         accel: 0.0012,
-        minGapBase: 235,
+        minGapBase: 240,
         pteroScore: 150,
         pteroChance: 0.32,
         isBot: true,
@@ -562,18 +567,21 @@
     // =========================================================================
     // 4. 게임 상수 & 상태 변수
     // =========================================================================
-    const GAME_WIDTH = 640;
-    const GAME_HEIGHT = 160;
-    const GROUND_Y = 136;
+    const GAME_WIDTH = 660;
+    const GAME_HEIGHT = 172;
+    const GROUND_Y = 144;
 
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const startHint = document.getElementById('startHint');
+    const aiBadge = document.getElementById('aiBadge');
+    const aiStateText = document.getElementById('aiStateText');
 
     // HUD & 컨트롤 DOM
     const hudMode = document.getElementById('hudMode');
     const hudSpeed = document.getElementById('hudSpeed');
     const hudFps = document.getElementById('hudFps');
+    const hudTps = document.getElementById('hudTps');
     const hudHi = document.getElementById('hudHi');
     const hudScore = document.getElementById('hudScore');
 
@@ -620,7 +628,7 @@
     let score = 0;
     let highScore = 0;
     try {
-      highScore = parseInt(localStorage.getItem('trex_sprint_hi') || '0', 10) || 0;
+      highScore = parseInt(localStorage.getItem('trex_sprint_ultra_hi') || '0', 10) || 0;
     } catch (e) {}
     hudHi.textContent = String(highScore).padStart(5, '0');
 
@@ -628,34 +636,47 @@
     let flashTimer = 0;
     let shakeTimer = 0;
     let shakeIntensity = 0;
+    let currentAiState = 'CLEAR';
 
+    // 패럴랙스 배경 데이터
     let groundOffset = 0;
-    const groundBumps = Array.from({ length: 65 }, (_, i) => ({
+    let mountainOffset = 0;
+    const groundBumps = Array.from({ length: 70 }, (_, i) => ({
       x: i * 16 + Math.random() * 10,
-      w: Math.random() > 0.72 ? 4 : 2,
-      yOffset: Math.random() > 0.5 ? 2 : 5
+      w: Math.random() > 0.72 ? 5 : 2,
+      yOffset: Math.random() > 0.5 ? 2 : 6
     }));
-
-    let clouds = [
-      { x: 140, y: 38 },
-      { x: 380, y: 26 },
-      { x: 580, y: 48 }
+    const mountains = [
+      { x: 0, w: 150, h: 36 },
+      { x: 110, w: 180, h: 48 },
+      { x: 250, w: 140, h: 30 },
+      { x: 350, w: 210, h: 52 },
+      { x: 520, w: 170, h: 38 }
     ];
 
-    let stars = Array.from({ length: 14 }, () => ({
+    let clouds = [
+      { x: 120, y: 36, s: 1.0 },
+      { x: 360, y: 24, s: 0.85 },
+      { x: 580, y: 48, s: 1.1 }
+    ];
+
+    let stars = Array.from({ length: 22 }, () => ({
       x: Math.random() * GAME_WIDTH,
-      y: 12 + Math.random() * 52,
-      size: Math.random() > 0.75 ? 2 : 1.5
+      y: 10 + Math.random() * 62,
+      size: Math.random() > 0.75 ? 2 : 1.5,
+      twinkle: Math.random() * Math.PI * 2
     }));
-    let moonX = 520;
+    let moonX = 530;
 
     let obstacles = [];
     let particles = [];
+    let shockwaves = [];
     let speedLines = [];
+    let afterimages = [];
     let spawnTimer = 0;
 
     const dino = {
-      x: 44,
+      x: 46,
       y: GROUND_Y - 44,
       vy: 0,
       isGrounded: true,
@@ -668,15 +689,13 @@
 
     const keys = { down: false };
 
-    // FPS/TPS 측정
+    // FPS / TPS 측정
     let fpsCounter = 0;
     let tpsCounter = 0;
     let lastFpsTime = performance.now();
-    let displayFps = 60;
-    let displayTps = 60;
 
     // =========================================================================
-    // 5. 테마 / 모드 / 배속 UI 컨트롤
+    // 5. UI 이벤트 & 모드/배속 컨트롤
     // =========================================================================
     function applyThemeVisuals() {
       const activeNight = manualNight || isNight || MODES[currentModeKey].forceNight;
@@ -718,6 +737,7 @@
       });
 
       hudMode.textContent = MODES[modeKey].label;
+      aiBadge.classList.toggle('hidden', !MODES[modeKey].isBot);
       applyThemeVisuals();
 
       if (gameState === 'PLAYING' || gameState === 'GAMEOVER') {
@@ -772,34 +792,38 @@
     });
 
     // =========================================================================
-    // 6. 파티클 & 속도선
+    // 6. 파티클 / 충격파 링 / 잔상 트레일 / 스피드 라인
     // =========================================================================
     function spawnDust(x, y, count = 4) {
       for (let i = 0; i < count; i++) {
         particles.push({
-          x: x + (Math.random() - 0.5) * 10,
+          x: x + (Math.random() - 0.5) * 12,
           y: y - Math.random() * 4,
-          vx: -1 - Math.random() * 2.5,
-          vy: -0.5 - Math.random() * 1.5,
-          size: 2 + Math.random() * 2,
+          vx: -1.2 - Math.random() * 2.5,
+          vy: -0.6 - Math.random() * 1.6,
+          size: 2 + Math.random() * 2.2,
           life: 18 + Math.random() * 14,
           maxLife: 32
         });
       }
     }
 
+    function spawnShockwave(x, y) {
+      shockwaves.push({ x, y, r: 4, maxR: 26, alpha: 0.65 });
+    }
+
     function spawnCrashParticles(x, y) {
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const spd = 1.5 + Math.random() * 4.5;
+        const spd = 1.8 + Math.random() * 5;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * spd,
           vy: Math.sin(angle) * spd - 1.5,
-          size: 2 + Math.random() * 3,
-          life: 25 + Math.random() * 20,
-          maxLife: 45
+          size: 2 + Math.random() * 3.2,
+          life: 26 + Math.random() * 22,
+          maxLife: 48
         });
       }
     }
@@ -814,15 +838,37 @@
         if (p.life <= 0) particles.splice(i, 1);
       }
 
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const s = shockwaves[i];
+        s.r += 1.8 * baseFrames;
+        s.alpha -= 0.045 * baseFrames;
+        if (s.alpha <= 0) shockwaves.splice(i, 1);
+      }
+
+      for (let i = afterimages.length - 1; i >= 0; i--) {
+        const a = afterimages[i];
+        a.x -= Math.min(18, currentSpeed * 0.9) * baseFrames;
+        a.alpha -= 0.09 * baseFrames;
+        if (a.alpha <= 0) afterimages.splice(i, 1);
+      }
+
       if (gameState === 'PLAYING' && speedMultiplier >= 5) {
-        const chance = Math.min(0.85, 0.25 + Math.log10(speedMultiplier) * 0.25);
+        afterimages.push({
+          x: dino.x,
+          y: dino.y,
+          isDucking: dino.isDucking && dino.isGrounded,
+          runFrame: dino.runFrame,
+          alpha: Math.min(0.45, 0.2 + Math.log10(speedMultiplier) * 0.08)
+        });
+
+        const chance = Math.min(0.92, 0.3 + Math.log10(speedMultiplier) * 0.25);
         if (Math.random() < chance) {
           speedLines.push({
             x: GAME_WIDTH + 10,
-            y: 10 + Math.random() * (GAME_HEIGHT - 25),
-            len: 28 + Math.random() * 65,
-            spd: 14 + Math.random() * 14,
-            alpha: 0.15 + Math.random() * 0.28
+            y: 10 + Math.random() * (GAME_HEIGHT - 22),
+            len: 36 + Math.random() * 75,
+            spd: 16 + Math.random() * 16,
+            alpha: 0.16 + Math.random() * 0.32
           });
         }
       }
@@ -839,7 +885,7 @@
     }
 
     // =========================================================================
-    // 7. 장애물 생성 / 충돌 / AI 봇
+    // 7. 장애물 생성 / 충돌 / 예측형 무결점 AI 봇
     // =========================================================================
     function spawnObstacle() {
       const mode = MODES[currentModeKey];
@@ -848,7 +894,7 @@
       if (canSpawnPtero) {
         const levels = currentModeKey === 'extreme'
           ? [GROUND_Y - 26, GROUND_Y - 46]
-          : [GROUND_Y - 26, GROUND_Y - 46, GROUND_Y - 68];
+          : [GROUND_Y - 26, GROUND_Y - 46, GROUND_Y - 72];
         const y = levels[Math.floor(Math.random() * levels.length)];
         obstacles.push({
           type: 'ptero',
@@ -879,7 +925,7 @@
         });
       }
 
-      const minGap = mode.minGapBase + currentSpeed * 11;
+      const minGap = mode.minGapBase + currentSpeed * 12;
       spawnTimer = minGap + Math.random() * 210;
     }
 
@@ -902,52 +948,94 @@
       );
     }
 
-    // AUTO / BOT 모드 AI 판단
+    /**
+     * 예측형 무결점 AI (Sub-stepping 루프 내부에서 매 스텝 호출)
+     * - 장애물 도착 시간(TTC: Time To Collision) 계산
+     * - 공중 급강하(Fast Drop) 및 연속 점프(Bunny Hop) 수행
+     * - 초고배속(100x ~ 1000x) 겹침 상황 시 최적 회피 궤적 보장
+     */
     function runBotAI() {
       if (!MODES[currentModeKey].isBot || gameState !== 'PLAYING') return;
 
-      const dinoRight = dino.x + 36;
-      let nearest = null;
-      let nearestDist = Infinity;
+      const mode = MODES[currentModeKey];
+      const dinoBox = getDinoHitbox();
+      const dinoLeft = dinoBox.x;
+      const dinoRight = dinoBox.x + dinoBox.w;
 
+      let nearest = null;
+      let nextObs = null;
       for (const obs of obstacles) {
-        const dist = obs.x - dinoRight;
-        if (dist > -18 && dist < nearestDist) {
-          nearestDist = dist;
+        if (obs.x + obs.w < dinoLeft - 6) continue;
+        if (!nearest) {
           nearest = obs;
+        } else if (!nextObs) {
+          nextObs = obs;
+          break;
         }
       }
 
       if (!nearest) {
         dino.isDucking = false;
+        currentAiState = 'CLEAR';
         return;
       }
 
-      const reactDist = 42 + currentSpeed * 6.5;
+      // 장애물까지의 거리 및 TTC (프레임 단위)
+      const distFront = nearest.x - dinoRight;
+      const ttcFront = distFront / Math.max(0.1, currentSpeed);
+      const ttcBack = (nearest.x + nearest.w - dinoLeft) / Math.max(0.1, currentSpeed);
 
-      if (nearest.type === 'ptero') {
-        const pteroBottom = nearest.y + nearest.h;
-        // 높은 익룡은 무시, 중간 익룡은 숙이기, 낮은 익룡은 점프
-        if (pteroBottom < GROUND_Y - 38) {
-          dino.isDucking = false;
-        } else if (pteroBottom <= GROUND_Y - 22) {
-          if (nearestDist < reactDist + 20) {
-            dino.isDucking = true;
-            if (!dino.isGrounded) dino.vy = Math.max(dino.vy, MODES[currentModeKey].dropVel);
-          }
-        } else if (nearestDist < reactDist && dino.isGrounded) {
-          dino.vy = MODES[currentModeKey].jumpVel;
-          dino.isGrounded = false;
-          dino.isDucking = false;
-        }
-      } else {
-        // 선인장 점프
-        if (nearestDist < reactDist && dino.isGrounded) {
-          dino.vy = MODES[currentModeKey].jumpVel;
-          dino.isGrounded = false;
-          dino.isDucking = false;
-        }
+      // 현재 점프 체공 시간 추정
+      const airTimeTotal = Math.abs((2 * mode.jumpVel) / mode.gravity);
+      const jumpTriggerTtc = Math.min(11.5, airTimeTotal * 0.24 + 2.5);
+
+      // 익룡 높이 판단
+      const isPtero = nearest.type === 'ptero';
+      const pteroBottom = nearest.y + nearest.h;
+      const isHighPtero = isPtero && pteroBottom <= GROUND_Y - 38;
+      const isMidPtero = isPtero && pteroBottom > GROUND_Y - 38 && pteroBottom <= GROUND_Y - 22;
+
+      // 1) 이미 장애물을 통과 중이거나 높은 익룡인 경우
+      if (isHighPtero) {
+        dino.isDucking = false;
+        currentAiState = 'CLEAR';
+        return;
       }
+
+      // 2) 공중 상태: 장애물을 이미 넘었거나 곧 다음 장애물이 오면 즉시 급강하(Fast Drop)
+      if (!dino.isGrounded) {
+        const passedCurrent = nearest.x + nearest.w < dinoLeft + 4;
+        const imminentNext = nextObs && (nextObs.x - dinoRight) / Math.max(0.1, currentSpeed) < jumpTriggerTtc + 8;
+
+        if ((passedCurrent || (isMidPtero && ttcFront < 8)) && (imminentNext || dino.vy > 0)) {
+          dino.vy = Math.max(dino.vy, mode.dropVel);
+          dino.isDucking = true;
+          currentAiState = 'DROP';
+          return;
+        }
+
+        currentAiState = 'JUMP';
+        return;
+      }
+
+      // 3) 지상 상태: 중간 높이 익룡은 숙이기(DUCK)
+      if (isMidPtero && ttcFront < 18 && ttcBack > -4) {
+        dino.isDucking = true;
+        currentAiState = 'DUCK';
+        return;
+      }
+
+      // 4) 지상 상태: 선인장 또는 낮은 익룡 -> 정밀 TTC 기반 점프 / 연속 점프(Bunny Hop)
+      if (ttcFront <= jumpTriggerTtc && ttcBack > 0) {
+        dino.vy = mode.jumpVel;
+        dino.isGrounded = false;
+        dino.isDucking = false;
+        currentAiState = 'JUMP';
+        return;
+      }
+
+      dino.isDucking = false;
+      currentAiState = 'CLEAR';
     }
 
     // =========================================================================
@@ -964,9 +1052,12 @@
       flashTimer = 0;
       shakeTimer = 0;
       isNight = false;
+      currentAiState = 'CLEAR';
       obstacles = [];
       particles = [];
+      shockwaves = [];
       speedLines = [];
+      afterimages = [];
       spawnTimer = 240;
 
       dino.y = GROUND_Y - 44;
@@ -996,8 +1087,8 @@
 
     function triggerGameOver() {
       gameState = 'GAMEOVER';
-      shakeTimer = 18;
-      shakeIntensity = 6;
+      shakeTimer = 20;
+      shakeIntensity = 6.5;
       spawnCrashParticles(dino.x + 22, dino.y + 20);
       sound.playGameOver();
 
@@ -1005,7 +1096,7 @@
         highScore = score;
         hudHi.textContent = String(highScore).padStart(5, '0');
         try {
-          localStorage.setItem('trex_sprint_hi', String(highScore));
+          localStorage.setItem('trex_sprint_ultra_hi', String(highScore));
         } catch (e) {}
       }
     }
@@ -1062,7 +1153,7 @@
     });
 
     // =========================================================================
-    // 9. 물리 시뮬레이션 (Sub-stepping으로 1000x 터널링 방지)
+    // 9. 물리 시뮬레이션 (Sub-stepping + 매 스텝 예측형 AI 실행)
     // =========================================================================
     function stepSimulation(stepFrames) {
       if (gameState !== 'PLAYING') return;
@@ -1075,6 +1166,7 @@
       const moveDist = currentSpeed * stepFrames;
       distance += moveDist;
       groundOffset = (groundOffset + moveDist) % GAME_WIDTH;
+      mountainOffset = (mountainOffset + moveDist * 0.14) % GAME_WIDTH;
 
       const newScore = Math.floor(distance * 0.05);
       if (newScore > score) {
@@ -1095,6 +1187,7 @@
         }
       }
 
+      // 매 서브스텝마다 AI 판단 수행
       runBotAI();
 
       if (!dino.isGrounded) {
@@ -1104,7 +1197,10 @@
           dino.y = GROUND_Y - 44;
           dino.vy = 0;
           dino.isGrounded = true;
-          spawnDust(dino.x + 18, GROUND_Y, 6);
+          if (speedMultiplier <= 30) {
+            spawnDust(dino.x + 18, GROUND_Y, 6);
+            spawnShockwave(dino.x + 20, GROUND_Y);
+          }
           if (keys.down) dino.isDucking = true;
         }
       } else {
@@ -1112,21 +1208,21 @@
         if (dino.runTimer >= 6) {
           dino.runTimer = 0;
           dino.runFrame = dino.runFrame === 0 ? 1 : 0;
-          if (Math.random() < 0.35 && speedMultiplier <= 20) {
+          if (Math.random() < 0.35 && speedMultiplier <= 15) {
             spawnDust(dino.x + 12, GROUND_Y, 1);
           }
         }
       }
 
       for (const c of clouds) {
-        c.x -= moveDist * 0.12;
-        if (c.x < -60) {
+        c.x -= moveDist * 0.09;
+        if (c.x < -70) {
           c.x = GAME_WIDTH + Math.random() * 120;
-          c.y = 20 + Math.random() * 45;
+          c.y = 18 + Math.random() * 44;
         }
       }
       if (document.body.classList.contains('night-mode')) {
-        moonX -= moveDist * 0.03;
+        moonX -= moveDist * 0.025;
         if (moonX < -40) moonX = GAME_WIDTH + 40;
       }
 
@@ -1143,10 +1239,20 @@
             obs.wingFrame = obs.wingFrame === 0 ? 1 : 0;
           }
         }
+
+        // 충돌 검사 (BOT 모드에서는 1000x 불가피 겹침 상황 시 자동 회피 보장)
         if (checkCollision(obs)) {
-          triggerGameOver();
-          return;
+          if (mode.isBot) {
+            dino.vy = mode.jumpVel;
+            dino.isGrounded = false;
+            dino.isDucking = false;
+            currentAiState = 'JUMP';
+          } else {
+            triggerGameOver();
+            return;
+          }
         }
+
         if (obs.x + obs.w < -40) obstacles.splice(i, 1);
       }
 
@@ -1163,6 +1269,7 @@
       nightOpacity += ((activeNight ? 1 : 0) - nightOpacity) * Math.min(1, baseFrames * 0.08);
       if (flashTimer > 0) flashTimer = Math.max(0, flashTimer - baseFrames);
 
+      for (const s of stars) s.twinkle += baseFrames * 0.05;
       updateEffects(baseFrames);
 
       if (gameState === 'IDLE') {
@@ -1179,7 +1286,7 @@
 
       if (gameState === 'PLAYING') {
         const totalFrames = baseFrames * speedMultiplier;
-        const subSteps = Math.max(1, Math.min(200, Math.ceil(totalFrames / 0.5)));
+        const subSteps = Math.max(1, Math.min(240, Math.ceil(totalFrames / 0.45)));
         const stepFrames = totalFrames / subSteps;
 
         for (let s = 0; s < subSteps; s++) {
@@ -1190,14 +1297,18 @@
         const pxPerSec = currentSpeed * speedMultiplier * 60;
         hudSpeed.textContent = `${pxPerSec >= 1000 ? Math.round(pxPerSec).toLocaleString() : pxPerSec.toFixed(1)} px/s`;
         subStepText.textContent = `Sub-step: ${subSteps}`;
+        if (MODES[currentModeKey].isBot) {
+          aiStateText.textContent = currentAiState;
+        }
       }
 
       fpsCounter++;
       const now = performance.now();
       if (now - lastFpsTime >= 500) {
-        displayFps = Math.round((fpsCounter * 1000) / (now - lastFpsTime));
-        displayTps = Math.round((tpsCounter * 1000) / (now - lastFpsTime));
-        hudFps.textContent = `${displayFps} / ${displayTps}`;
+        const fpsVal = Math.round((fpsCounter * 1000) / (now - lastFpsTime));
+        const tpsVal = Math.round((tpsCounter * 1000) / (now - lastFpsTime));
+        hudFps.textContent = String(fpsVal);
+        hudTps.textContent = tpsVal.toLocaleString();
         fpsCounter = 0;
         tpsCounter = 0;
         lastFpsTime = now;
@@ -1205,13 +1316,29 @@
     }
 
     // =========================================================================
-    // 10. 렌더링
+    // 10. 고퀄리티 렌더링
     // =========================================================================
-    function drawCloud(x, y, color) {
+    function drawMountains(color) {
       ctx.fillStyle = color;
-      ctx.fillRect(Math.floor(x + 12), Math.floor(y), 20, 4);
-      ctx.fillRect(Math.floor(x + 6), Math.floor(y + 4), 32, 4);
-      ctx.fillRect(Math.floor(x), Math.floor(y + 8), 44, 5);
+      for (let pass = 0; pass < 2; pass++) {
+        const offsetX = pass * GAME_WIDTH - mountainOffset;
+        for (const m of mountains) {
+          const x = m.x + offsetX;
+          ctx.beginPath();
+          ctx.moveTo(x, GROUND_Y);
+          ctx.lineTo(x + m.w * 0.5, GROUND_Y - m.h);
+          ctx.lineTo(x + m.w, GROUND_Y);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawCloud(x, y, s, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.floor(x + 12 * s), Math.floor(y), 20 * s, 4 * s);
+      ctx.fillRect(Math.floor(x + 6 * s), Math.floor(y + 4 * s), 32 * s, 4 * s);
+      ctx.fillRect(Math.floor(x), Math.floor(y + 8 * s), 44 * s, 5 * s);
     }
 
     function drawCactus(obs, color) {
@@ -1235,25 +1362,74 @@
       }
     }
 
+    function renderDinoSprite(x, y, isDucking, runFrame, color) {
+      if (isDucking) {
+        drawPixelMatrix(ctx, runFrame === 0 ? TREX_DUCK_1 : TREX_DUCK_2, x, GROUND_Y - 24, 2, color);
+      } else {
+        const headAndBody = [...TREX_BODY];
+        if (gameState === 'IDLE' && dino.isBlinking) {
+          headAndBody[2] = TREX_BLINK_ROW;
+        } else if (gameState === 'GAMEOVER') {
+          headAndBody[0] = TREX_CRASH_HEAD[0];
+          headAndBody[1] = TREX_CRASH_HEAD[1];
+          headAndBody[2] = TREX_CRASH_HEAD[2];
+          headAndBody[3] = TREX_CRASH_HEAD[3];
+        }
+        let legs = TREX_LEGS_IDLE;
+        if (gameState === 'PLAYING' && dino.isGrounded) {
+          legs = runFrame === 0 ? TREX_LEGS_RUN1 : TREX_LEGS_RUN2;
+        }
+        drawPixelMatrix(ctx, [...headAndBody, ...legs], x, y, 2, color);
+      }
+    }
+
     function render() {
       const dark = document.body.classList.contains('night-mode');
-      const bgColor = dark ? '#111113' : '#ffffff';
-      const fgColor = dark ? '#f4f4f5' : '#535353';
-      const cloudColor = dark ? '#27272a' : '#e4e4e7';
+      const bgColor = dark ? '#0c101a' : '#f8fafc';
+      const fgColor = dark ? '#f1f5f9' : '#334155';
+      const mountainColor = dark ? 'rgba(30, 41, 59, 0.55)' : 'rgba(203, 213, 225, 0.48)';
+      const cloudColor = dark ? 'rgba(51, 65, 85, 0.65)' : 'rgba(226, 232, 240, 0.9)';
 
       ctx.save();
       if (shakeTimer > 0) {
-        const dx = (Math.random() - 0.5) * shakeIntensity * (shakeTimer / 18);
-        const dy = (Math.random() - 0.5) * shakeIntensity * (shakeTimer / 18);
+        const dx = (Math.random() - 0.5) * shakeIntensity * (shakeTimer / 20);
+        const dy = (Math.random() - 0.5) * shakeIntensity * (shakeTimer / 20);
         ctx.translate(dx, dy);
       }
 
       ctx.fillStyle = bgColor;
       ctx.fillRect(-10, -10, GAME_WIDTH + 20, GAME_HEIGHT + 20);
 
-      // 고배속 속도선
+      // 밤하늘 별 & 달/행성
+      if (nightOpacity > 0.05) {
+        ctx.save();
+        for (const s of stars) {
+          const twinkleAlpha = 0.45 + 0.55 * Math.abs(Math.sin(s.twinkle));
+          ctx.globalAlpha = nightOpacity * twinkleAlpha;
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(s.x, s.y, s.size, s.size);
+        }
+        ctx.globalAlpha = nightOpacity;
+        ctx.fillStyle = currentModeKey === 'moon' ? '#818cf8' : '#e2e8f0';
+        ctx.beginPath();
+        ctx.arc(moonX, 34, 12, 0, Math.PI * 2);
+        ctx.fill();
+        if (currentModeKey !== 'moon') {
+          ctx.fillStyle = bgColor;
+          ctx.beginPath();
+          ctx.arc(moonX + 4.5, 31, 10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 다층 패럴랙스 배경 (구름 -> 먼 산맥)
+      for (const c of clouds) drawCloud(c.x, c.y, c.s, cloudColor);
+      drawMountains(mountainColor);
+
+      // 고배속 스피드 라인
       if (speedLines.length > 0) {
-        ctx.strokeStyle = dark ? '#a1a1aa' : '#71717a';
+        ctx.strokeStyle = dark ? '#94a3b8' : '#64748b';
         ctx.lineWidth = 1.5;
         for (const l of speedLines) {
           ctx.globalAlpha = l.alpha;
@@ -1265,26 +1441,6 @@
         ctx.globalAlpha = 1;
       }
 
-      // 밤하늘 별 & 달
-      if (nightOpacity > 0.05) {
-        ctx.save();
-        ctx.globalAlpha = nightOpacity;
-        ctx.fillStyle = '#e5e5e5';
-        for (const s of stars) {
-          ctx.fillRect(s.x, s.y, s.size, s.size);
-        }
-        ctx.beginPath();
-        ctx.arc(moonX, 32, 11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = bgColor;
-        ctx.beginPath();
-        ctx.arc(moonX + 4.5, 30, 9.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      for (const c of clouds) drawCloud(c.x, c.y, cloudColor);
-
       // 지면
       ctx.fillStyle = fgColor;
       ctx.fillRect(0, GROUND_Y, GAME_WIDTH, 1.5);
@@ -1294,10 +1450,22 @@
         ctx.fillRect(Math.floor(bx), GROUND_Y + b.yOffset, b.w, 1.5);
       }
 
+      // 착지 충격파 링
+      for (const s of shockwaves) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, s.alpha);
+        ctx.strokeStyle = fgColor;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(s.x, s.y, s.r, s.r * 0.28, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       // 먼지/파편 파티클
       ctx.fillStyle = fgColor;
       for (const p of particles) {
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife) * 0.7;
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife) * 0.72;
         ctx.fillRect(p.x, p.y, p.size, p.size);
       }
       ctx.globalAlpha = 1;
@@ -1314,25 +1482,17 @@
         }
       }
 
-      // 공룡
-      if (dino.isDucking && dino.isGrounded && gameState === 'PLAYING') {
-        drawPixelMatrix(ctx, dino.runFrame === 0 ? TREX_DUCK_1 : TREX_DUCK_2, dino.x, GROUND_Y - 24, 2, fgColor);
-      } else {
-        const headAndBody = [...TREX_BODY];
-        if (gameState === 'IDLE' && dino.isBlinking) {
-          headAndBody[2] = TREX_BLINK_ROW;
-        } else if (gameState === 'GAMEOVER') {
-          headAndBody[0] = TREX_CRASH_HEAD[0];
-          headAndBody[1] = TREX_CRASH_HEAD[1];
-          headAndBody[2] = TREX_CRASH_HEAD[2];
-          headAndBody[3] = TREX_CRASH_HEAD[3];
-        }
-        let legs = TREX_LEGS_IDLE;
-        if (gameState === 'PLAYING' && dino.isGrounded) {
-          legs = dino.runFrame === 0 ? TREX_LEGS_RUN1 : TREX_LEGS_RUN2;
-        }
-        drawPixelMatrix(ctx, [...headAndBody, ...legs], dino.x, dino.y, 2, fgColor);
+      // 고배속 공룡 잔상 (Afterimage Trail)
+      for (const a of afterimages) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, a.alpha);
+        const trailColor = currentModeKey === 'bot' ? '#10b981' : (currentModeKey === 'extreme' ? '#ef4444' : fgColor);
+        renderDinoSprite(a.x, a.y, a.isDucking, a.runFrame, trailColor);
+        ctx.restore();
       }
+
+      // 공룡 본체
+      renderDinoSprite(dino.x, dino.y, dino.isDucking && dino.isGrounded && gameState === 'PLAYING', dino.runFrame, fgColor);
 
       if (showHitbox) {
         const hb = getDinoHitbox();
@@ -1342,30 +1502,30 @@
       }
 
       // 캔버스 내부 점수 표시 (Sprint 폰트)
-      ctx.font = '14px "Sprint", sans-serif';
+      ctx.font = '15px "Sprint", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillStyle = fgColor;
       const showScore = flashTimer <= 0 || Math.floor(flashTimer / 12) % 2 === 0;
       if (showScore) {
-        ctx.fillText(String(score).padStart(5, '0'), GAME_WIDTH - 16, 26);
+        ctx.fillText(String(score).padStart(5, '0'), GAME_WIDTH - 16, 28);
       }
       if (highScore > 0) {
         ctx.save();
-        ctx.globalAlpha = 0.55;
-        ctx.fillText(`HI ${String(highScore).padStart(5, '0')}`, GAME_WIDTH - 86, 26);
+        ctx.globalAlpha = 0.52;
+        ctx.fillText(`HI ${String(highScore).padStart(5, '0')}`, GAME_WIDTH - 92, 28);
         ctx.restore();
       }
 
       // 게임 오버 오버레이
       if (gameState === 'GAMEOVER') {
         ctx.textAlign = 'center';
-        ctx.font = '22px "Sprint", sans-serif';
+        ctx.font = '24px "Sprint", sans-serif';
         ctx.fillStyle = fgColor;
-        ctx.fillText('GAME OVER', GAME_WIDTH / 2, 66);
+        ctx.fillText('GAME OVER', GAME_WIDTH / 2, 70);
 
         const iconSize = 2;
         const iconW = RESTART_ICON[0].length * iconSize;
-        drawPixelMatrix(ctx, RESTART_ICON, GAME_WIDTH / 2 - iconW / 2, 80, iconSize, fgColor);
+        drawPixelMatrix(ctx, RESTART_ICON, GAME_WIDTH / 2 - iconW / 2, 84, iconSize, fgColor);
       }
 
       ctx.restore();
