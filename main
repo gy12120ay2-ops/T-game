@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>크롬 공룡 게임 (T-Rex Runner) - @2026 박건영 모든 권리 보유.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'Sprint';
+      src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2612181242@jilju-regular/jilju-regular/Jilju-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: 'Sprint', sans-serif !important;
+    }
+
+    :root {
+      --bg-page: #f3f4f6;
+      --bg-card: #ffffff;
+      --border-card: #e5e7eb;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --accent: #18181b;
+      --accent-soft: #f4f4f5;
+      --canvas-bg: #ffffff;
+    }
+
+    body.night-mode {
+      --bg-page: #09090b;
+      --bg-card: #18181b;
+      --border-card: #27272a;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #f4f4f5;
+      --accent-soft: #27272a;
+      --canvas-bg: #111113;
+    }
+
+    body.mode-extreme {
+      --accent: #dc2626;
+    }
+    body.night-mode.mode-extreme {
+      --accent: #ef4444;
+    }
+
+    body.mode-moon {
+      --accent: #4f46e5;
+    }
+    body.night-mode.mode-moon {
+      --accent: #818cf8;
+    }
+
+    body.mode-bot {
+      --accent: #059669;
+    }
+    body.night-mode.mode-bot {
+      --accent: #34d399;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      touch-action: none;
+      display: block;
+    }
+
+    /* 커스텀 로그 스케일 슬라이더 */
+    input[type="range"].speed-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #22c55e 28%, #f59e0b 62%, #ef4444 100%);
+      outline: none;
+    }
+    input[type="range"].speed-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].speed-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].speed-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .mode-tab {
+      border: 1px solid var(--border-card);
+      background-color: var(--accent-soft);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .mode-tab:hover {
+      color: var(--text-main);
+    }
+    .mode-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    body.night-mode:not(.mode-extreme):not(.mode-moon):not(.mode-bot) .mode-tab.active {
+      color: #09090b;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border-card);
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      transform: translateY(-1px);
+    }
+    .preset-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    body.night-mode:not(.mode-extreme):not(.mode-moon):not(.mode-bot) .preset-btn.active {
+      color: #09090b;
+    }
+
+    .toggle-pill {
+      border: 1px solid var(--border-card);
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
+
+  <div class="w-full max-w-4xl flex flex-col gap-4">
+
+    <!-- 상단 헤더 & 유틸리티 토글 -->
+    <header class="w-full flex flex-wrap items-center justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <div id="logoBox" class="w-11 h-11 rounded-2xl bg-zinc-900 text-white flex items-center justify-center text-xl shadow-md transition-colors">
+          🦖
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl tracking-wide leading-tight">T-REX SPRINT</h1>
+          <p class="text-[11px] sm:text-xs muted">크롬 공룡 게임 · 0.1x ~ 1000x 초고배속 엔진</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="themeToggleBtn" type="button" class="toggle-pill px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">다크 모드</span>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="toggle-pill px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">소리 켜짐</span>
+        </button>
+
+        <label class="toggle-pill px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <input id="invincibleToggle" type="checkbox" class="w-3.5 h-3.5 accent-emerald-500 cursor-pointer" />
+          <span>무적</span>
+        </label>
+
+        <label class="toggle-pill px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <input id="hitboxToggle" type="checkbox" class="w-3.5 h-3.5 accent-rose-500 cursor-pointer" />
+          <span>히트박스</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- 게임 모드 선택 탭 -->
+    <div class="card rounded-2xl p-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shadow-sm">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
+        <button type="button" data-mode="classic" class="mode-tab active py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+          CLASSIC
+        </button>
+        <button type="button" data-mode="extreme" class="mode-tab py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+          EXTREME
+        </button>
+        <button type="button" data-mode="moon" class="mode-tab py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+          MOON
+        </button>
+        <button type="button" data-mode="bot" class="mode-tab py-2 px-3 rounded-xl text-xs sm:text-sm tracking-wide cursor-pointer">
+          AUTO / BOT
+        </button>
+      </div>
+    </div>
+
+    <!-- 게임 캔버스 카드 -->
+    <div id="canvasCard" class="card w-full rounded-2xl shadow-lg overflow-hidden relative">
+      <!-- 상단 미니 HUD -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-[11px] sm:text-xs border-b border-[var(--border-card)]">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <span>MODE: <strong id="hudMode">CLASSIC</strong></span>
+          <span>SPEED: <strong id="hudSpeed">0.0 px/s</strong></span>
+          <span class="hidden sm:inline muted">FPS/TPS: <strong id="hudFps">60 / 60</strong></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="muted">HI: <strong id="hudHi">00000</strong></span>
+          <span>SCORE: <strong id="hudScore">00000</strong></span>
+        </div>
+      </div>
+
+      <!-- 캔버스 -->
+      <div class="relative w-full bg-[var(--canvas-bg)] transition-colors duration-500">
+        <canvas id="gameCanvas" class="w-full cursor-pointer"></canvas>
+
+        <!-- 대기 상태 안내 -->
+        <div id="startHint" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[11px] sm:text-xs muted pointer-events-none whitespace-nowrap">
+          SPACE / ↑ / 터치로 시작 · ↓ 숙이기 및 빠른 하강 · R 빠른 재시작
+        </div>
+      </div>
+    </div>
+
+    <!-- 속도 조절 패널 (0.1x ~ 1000x) -->
+    <div class="card w-full rounded-2xl p-4 sm:p-5 flex flex-col gap-4 shadow-md">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-sm sm:text-base">배속 컨트롤</span>
+          <span id="speedBadge" class="text-xs sm:text-sm px-3 py-1 rounded-lg bg-zinc-900 text-emerald-400">
+            1.0x
+          </span>
+          <span id="subStepText" class="text-[11px] sm:text-xs muted">
+            Sub-step: 1
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="speedInput" class="text-xs muted">직접 입력</label>
+          <input id="speedInput" type="number" min="0.1" max="1000" step="any" value="1"
+            class="w-24 px-2.5 py-1 text-sm text-right rounded-lg border border-[var(--border-card)] bg-[var(--accent-soft)] focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <span class="text-xs muted">x</span>
+        </div>
+      </div>
+
+      <!-- 로그 스케일 슬라이더 -->
+      <div class="flex flex-col gap-1.5">
+        <input id="speedSlider" type="range" min="-1" max="3" step="0.001" value="0" class="speed-slider w-full cursor-pointer" />
+        <div class="flex justify-between text-[10px] sm:text-[11px] muted px-0.5">
+          <span>0.1x</span>
+          <span>1x</span>
+          <span>10x</span>
+          <span>100x</span>
+          <span>1000x</span>
+        </div>
+      </div>
+
+      <!-- 프리셋 버튼 -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span class="text-xs muted mr-1">프리셋</span>
+        <button type="button" data-speed="0.1" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">0.1x</button>
+        <button type="button" data-speed="0.5" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">0.5x</button>
+        <button type="button" data-speed="1" class="preset-btn active px-2.5 py-1 text-xs rounded-lg cursor-pointer">1x</button>
+        <button type="button" data-speed="2" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">2x</button>
+        <button type="button" data-speed="5" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">5x</button>
+        <button type="button" data-speed="10" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">10x</button>
+        <button type="button" data-speed="50" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">50x</button>
+        <button type="button" data-speed="100" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">100x</button>
+        <button type="button" data-speed="500" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">500x</button>
+        <button type="button" data-speed="1000" class="preset-btn px-2.5 py-1 text-xs rounded-lg cursor-pointer">1000x</button>
+      </div>
+    </div>
+
+    <!-- 모바일 터치 버튼 -->
+    <div class="flex sm:hidden w-full gap-3">
+      <button id="mobileDuckBtn" type="button" class="card flex-1 py-3.5 rounded-2xl text-sm shadow-sm active:opacity-80">
+        ↓ 숙이기
+      </button>
+      <button id="mobileJumpBtn" type="button" class="flex-1 py-3.5 rounded-2xl bg-zinc-900 text-white text-sm shadow-sm active:opacity-80">
+        ↑ 점프
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Web Audio API 사운드 신디사이저
+    // =========================================================================
+    class SoundManager {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      playTone(f1, f2, duration, type = 'square', vol = 0.06, delay = 0) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, now);
+        if (f1 !== f2) osc.frequency.exponentialRampToValueAtTime(Math.max(1, f2), now + duration);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+      playJump() {
+        this.init();
+        this.playTone(230, 500, 0.085, 'square', 0.05);
+      }
+      playPoint() {
+        this.init();
+        this.playTone(587.33, 587.33, 0.08, 'square', 0.05, 0);
+        this.playTone(880, 880, 0.14, 'square', 0.05, 0.08);
+      }
+      playGameOver() {
+        this.init();
+        this.playTone(190, 90, 0.12, 'sawtooth', 0.08, 0);
+        this.playTone(135, 50, 0.24, 'sawtooth', 0.08, 0.09);
+      }
+    }
+
+    const sound = new SoundManager();
+
+    // =========================================================================
+    // 2. 픽셀 아트 도트 매트릭스
+    // =========================================================================
+    function drawPixelMatrix(ctx, matrix, x, y, pixelSize, color) {
+      ctx.fillStyle = color;
+      for (let r = 0; r < matrix.length; r++) {
+        const row = matrix[r];
+        for (let c = 0; c < row.length; c++) {
+          if (row[c] === '1') {
+            ctx.fillRect(
+              Math.floor(x + c * pixelSize),
+              Math.floor(y + r * pixelSize),
+              Math.ceil(pixelSize),
+              Math.ceil(pixelSize)
+            );
+          }
+        }
+      }
+    }
+
+    const TREX_BODY = [
+      '...........11111111...',
+      '..........1111111111..',
+      '..........1101111111..',
+      '..........1111111111..',
+      '..........1111111111..',
+      '..........1111110000..',
+      '..........111111111...',
+      '..........11111.......',
+      '1.........1111111.....',
+      '1........111111111....',
+      '11......111111111.1...',
+      '111....1111111111.....',
+      '1111..11111111111.....',
+      '11111111111111111.....',
+      '.111111111111111......',
+      '..11111111111111......',
+      '...111111111111.......',
+      '....1111111111........'
+    ];
+    const TREX_BLINK_ROW = '..........1111111111..';
+    const TREX_CRASH_HEAD = [
+      '...........11111111...',
+      '..........1100011111..',
+      '..........1101011111..',
+      '..........1100011111..'
+    ];
+    const TREX_LEGS_IDLE = [
+      '.....111..111.........',
+      '.....11....11.........',
+      '.....11....11.........',
+      '.....111...111........'
+    ];
+    const TREX_LEGS_RUN1 = [
+      '.....111..111.........',
+      '.....11....111........',
+      '.....11...............',
+      '.....111..............'
+    ];
+    const TREX_LEGS_RUN2 = [
+      '.....111..111.........',
+      '......111..11.........',
+      '...........11.........',
+      '...........111........'
+    ];
+    const TREX_DUCK_1 = [
+      '...................11111111..',
+      '..................1111111111.',
+      '..................1101111111.',
+      '111...............1111111111.',
+      '1111111111111111111111111111.',
+      '.111111111111111111111100000.',
+      '..1111111111111111111111111..',
+      '...1111111111111111111111....',
+      '.....111111111111111111......',
+      '......111..111..11...........',
+      '......11...11...11...........',
+      '......111..111...............'
+    ];
+    const TREX_DUCK_2 = [
+      '...................11111111..',
+      '..................1111111111.',
+      '..................1101111111.',
+      '111...............1111111111.',
+      '1111111111111111111111111111.',
+      '.111111111111111111111100000.',
+      '..1111111111111111111111111..',
+      '...1111111111111111111111....',
+      '.....111111111111111111......',
+      '......111..111...11..........',
+      '.......111..11...............',
+      '............111..............'
+    ];
+    const PTERO_1 = [
+      '......111...............',
+      '.....11111..............',
+      '....1111111.............',
+      '...111111111............',
+      '..11011111111111111.....',
+      '111111111111111111111...',
+      '.....111111111111111111.',
+      '.......111111111111111..',
+      '..........11111.........',
+      '...........111..........',
+      '............1...........'
+    ];
+    const PTERO_2 = [
+      '............1...........',
+      '...........111..........',
+      '..........11111.........',
+      '....1111111111111.......',
+      '..1101111111111111111...',
+      '11111111111111111111111.',
+      '.....11111111111111111..',
+      '......11111111111.......',
+      '.......1111111..........',
+      '........1111............',
+      '.........11.............'
+    ];
+    const RESTART_ICON = [
+      '.....11111111.....',
+      '...111......111...',
+      '..11..........11..',
+      '.11............11.',
+      '.11...1111111..11.',
+      '11...11.....11..11',
+      '11..11......11..11',
+      '11..11...111111.11',
+      '11..11....1111..11',
+      '11..11.....11...11',
+      '.11..11........11.',
+      '.11...1111111..11.',
+      '..11..........11..',
+      '...111......111...',
+      '.....11111111.....'
+    ];
+
+    // =========================================================================
+    // 3. 게임 모드 설정
+    // =========================================================================
+    const MODES = {
+      classic: {
+        label: 'CLASSIC',
+        gravity: 0.6,
+        jumpVel: -11.5,
+        dropVel: 10,
+        startSpeed: 6,
+        maxSpeed: 13,
+        accel: 0.001,
+        minGapBase: 240,
+        pteroScore: 300,
+        pteroChance: 0.25,
+        isBot: false,
+        forceNight: false
+      },
+      extreme: {
+        label: 'EXTREME',
+        gravity: 0.72,
+        jumpVel: -12.0,
+        dropVel: 13,
+        startSpeed: 9.5,
+        maxSpeed: 18,
+        accel: 0.0022,
+        minGapBase: 195,
+        pteroScore: 0,
+        pteroChance: 0.42,
+        isBot: false,
+        forceNight: false
+      },
+      moon: {
+        label: 'MOON',
+        gravity: 0.28,
+        jumpVel: -8.6,
+        dropVel: 7.5,
+        startSpeed: 5.5,
+        maxSpeed: 11.5,
+        accel: 0.0008,
+        minGapBase: 270,
+        pteroScore: 200,
+        pteroChance: 0.3,
+        isBot: false,
+        forceNight: true
+      },
+      bot: {
+        label: 'AUTO / BOT',
+        gravity: 0.6,
+        jumpVel: -11.5,
+        dropVel: 11,
+        startSpeed: 6,
+        maxSpeed: 14,
+        accel: 0.0012,
+        minGapBase: 235,
+        pteroScore: 150,
+        pteroChance: 0.32,
+        isBot: true,
+        forceNight: false
+      }
+    };
+
+    // =========================================================================
+    // 4. 게임 상수 & 상태 변수
+    // =========================================================================
+    const GAME_WIDTH = 640;
+    const GAME_HEIGHT = 160;
+    const GROUND_Y = 136;
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const startHint = document.getElementById('startHint');
+
+    // HUD & 컨트롤 DOM
+    const hudMode = document.getElementById('hudMode');
+    const hudSpeed = document.getElementById('hudSpeed');
+    const hudFps = document.getElementById('hudFps');
+    const hudHi = document.getElementById('hudHi');
+    const hudScore = document.getElementById('hudScore');
+
+    const speedSlider = document.getElementById('speedSlider');
+    const speedInput = document.getElementById('speedInput');
+    const speedBadge = document.getElementById('speedBadge');
+    const subStepText = document.getElementById('subStepText');
+    const presetButtons = document.querySelectorAll('.preset-btn');
+    const modeTabs = document.querySelectorAll('.mode-tab');
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+    const invincibleToggle = document.getElementById('invincibleToggle');
+    const hitboxToggle = document.getElementById('hitboxToggle');
+
+    const mobileJumpBtn = document.getElementById('mobileJumpBtn');
+    const mobileDuckBtn = document.getElementById('mobileDuckBtn');
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvas.width = GAME_WIDTH * dpr;
+      canvas.height = GAME_HEIGHT * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let currentModeKey = 'classic';
+    let gameState = 'IDLE'; // IDLE | PLAYING | GAMEOVER
+    let speedMultiplier = 1.0;
+    let isInvincible = false;
+    let showHitbox = false;
+
+    let manualNight = false;
+    let isNight = false;
+    let nightOpacity = 0;
+
+    let currentSpeed = MODES.classic.startSpeed;
+    let distance = 0;
+    let score = 0;
+    let highScore = 0;
+    try {
+      highScore = parseInt(localStorage.getItem('trex_sprint_hi') || '0', 10) || 0;
+    } catch (e) {}
+    hudHi.textContent = String(highScore).padStart(5, '0');
+
+    let lastMilestone = 0;
+    let flashTimer = 0;
+    let shakeTimer = 0;
+    let shakeIntensity = 0;
+
+    let groundOffset = 0;
+    const groundBumps = Array.from({ length: 65 }, (_, i) => ({
+      x: i * 16 + Math.random() * 10,
+      w: Math.random() > 0.72 ? 4 : 2,
+      yOffset: Math.random() > 0.5 ? 2 : 5
+    }));
+
+    let clouds = [
+      { x: 140, y: 38 },
+      { x: 380, y: 26 },
+      { x: 580, y: 48 }
+    ];
+
+    let stars = Array.from({ length: 14 }, () => ({
+      x: Math.random() * GAME_WIDTH,
+      y: 12 + Math.random() * 52,
+      size: Math.random() > 0.75 ? 2 : 1.5
+    }));
+    let moonX = 520;
+
+    let obstacles = [];
+    let particles = [];
+    let speedLines = [];
+    let spawnTimer = 0;
+
+    const dino = {
+      x: 44,
+      y: GROUND_Y - 44,
+      vy: 0,
+      isGrounded: true,
+      isDucking: false,
+      runTimer: 0,
+      runFrame: 0,
+      blinkTimer: 0,
+      isBlinking: false
+    };
+
+    const keys = { down: false };
+
+    // FPS/TPS 측정
+    let fpsCounter = 0;
+    let tpsCounter = 0;
+    let lastFpsTime = performance.now();
+    let displayFps = 60;
+    let displayTps = 60;
+
+    // =========================================================================
+    // 5. 테마 / 모드 / 배속 UI 컨트롤
+    // =========================================================================
+    function applyThemeVisuals() {
+      const activeNight = manualNight || isNight || MODES[currentModeKey].forceNight;
+      document.body.classList.toggle('night-mode', activeNight);
+      themeIcon.textContent = activeNight ? '☀️' : '🌙';
+      themeLabel.textContent = activeNight ? '라이트 모드' : '다크 모드';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      manualNight = !manualNight;
+      applyThemeVisuals();
+    });
+
+    soundToggleBtn.addEventListener('click', () => {
+      sound.enabled = !sound.enabled;
+      soundIcon.textContent = sound.enabled ? '🔊' : '🔇';
+      soundLabel.textContent = sound.enabled ? '소리 켜짐' : '음소거';
+    });
+
+    invincibleToggle.addEventListener('change', (e) => {
+      isInvincible = e.target.checked;
+    });
+
+    hitboxToggle.addEventListener('change', (e) => {
+      showHitbox = e.target.checked;
+    });
+
+    function selectMode(modeKey) {
+      if (!MODES[modeKey]) return;
+      currentModeKey = modeKey;
+
+      document.body.classList.remove('mode-extreme', 'mode-moon', 'mode-bot');
+      if (modeKey !== 'classic') {
+        document.body.classList.add(`mode-${modeKey}`);
+      }
+
+      modeTabs.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === modeKey);
+      });
+
+      hudMode.textContent = MODES[modeKey].label;
+      applyThemeVisuals();
+
+      if (gameState === 'PLAYING' || gameState === 'GAMEOVER') {
+        startGame();
+      } else {
+        currentSpeed = MODES[modeKey].startSpeed;
+      }
+    }
+
+    modeTabs.forEach((btn) => {
+      btn.addEventListener('click', () => selectMode(btn.dataset.mode));
+    });
+
+    function formatSpeed(val) {
+      if (val >= 100) return Math.round(val).toString();
+      if (val >= 10) return Number(val.toFixed(1)).toString();
+      return Number(val.toFixed(2)).toString();
+    }
+
+    function setSpeedMultiplier(rawVal, source = 'other') {
+      let val = parseFloat(rawVal);
+      if (isNaN(val)) return;
+      val = Math.max(0.1, Math.min(1000, val));
+      speedMultiplier = val;
+
+      const formatted = formatSpeed(val);
+      speedBadge.textContent = `${formatted}x`;
+
+      if (source !== 'slider') speedSlider.value = Math.log10(val).toFixed(3);
+      if (source !== 'input') speedInput.value = formatted;
+
+      presetButtons.forEach((btn) => {
+        const pVal = parseFloat(btn.dataset.speed);
+        btn.classList.toggle('active', Math.abs(pVal - val) < 0.001);
+      });
+    }
+
+    speedSlider.addEventListener('input', (e) => {
+      setSpeedMultiplier(Math.pow(10, parseFloat(e.target.value)), 'slider');
+    });
+    speedInput.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val >= 0.1 && val <= 1000) setSpeedMultiplier(val, 'input');
+    });
+    speedInput.addEventListener('blur', (e) => {
+      let val = parseFloat(e.target.value);
+      if (isNaN(val)) val = 1;
+      setSpeedMultiplier(val, 'blur');
+    });
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setSpeedMultiplier(parseFloat(btn.dataset.speed), 'preset'));
+    });
+
+    // =========================================================================
+    // 6. 파티클 & 속도선
+    // =========================================================================
+    function spawnDust(x, y, count = 4) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x + (Math.random() - 0.5) * 10,
+          y: y - Math.random() * 4,
+          vx: -1 - Math.random() * 2.5,
+          vy: -0.5 - Math.random() * 1.5,
+          size: 2 + Math.random() * 2,
+          life: 18 + Math.random() * 14,
+          maxLife: 32
+        });
+      }
+    }
+
+    function spawnCrashParticles(x, y) {
+      for (let i = 0; i < 18; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd - 1.5,
+          size: 2 + Math.random() * 3,
+          life: 25 + Math.random() * 20,
+          maxLife: 45
+        });
+      }
+    }
+
+    function updateEffects(baseFrames) {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * baseFrames;
+        p.y += p.vy * baseFrames;
+        p.vy += 0.12 * baseFrames;
+        p.life -= baseFrames;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      if (gameState === 'PLAYING' && speedMultiplier >= 5) {
+        const chance = Math.min(0.85, 0.25 + Math.log10(speedMultiplier) * 0.25);
+        if (Math.random() < chance) {
+          speedLines.push({
+            x: GAME_WIDTH + 10,
+            y: 10 + Math.random() * (GAME_HEIGHT - 25),
+            len: 28 + Math.random() * 65,
+            spd: 14 + Math.random() * 14,
+            alpha: 0.15 + Math.random() * 0.28
+          });
+        }
+      }
+
+      for (let i = speedLines.length - 1; i >= 0; i--) {
+        const l = speedLines[i];
+        l.x -= l.spd * baseFrames;
+        if (l.x + l.len < 0) speedLines.splice(i, 1);
+      }
+
+      if (shakeTimer > 0) {
+        shakeTimer = Math.max(0, shakeTimer - baseFrames);
+      }
+    }
+
+    // =========================================================================
+    // 7. 장애물 생성 / 충돌 / AI 봇
+    // =========================================================================
+    function spawnObstacle() {
+      const mode = MODES[currentModeKey];
+      const canSpawnPtero = score >= mode.pteroScore && Math.random() < mode.pteroChance;
+
+      if (canSpawnPtero) {
+        const levels = currentModeKey === 'extreme'
+          ? [GROUND_Y - 26, GROUND_Y - 46]
+          : [GROUND_Y - 26, GROUND_Y - 46, GROUND_Y - 68];
+        const y = levels[Math.floor(Math.random() * levels.length)];
+        obstacles.push({
+          type: 'ptero',
+          x: GAME_WIDTH + 20,
+          y,
+          w: 44,
+          h: 22,
+          wingTimer: 0,
+          wingFrame: 0
+        });
+      } else {
+        const isLarge = Math.random() > 0.42;
+        const maxCount = currentSpeed > 8.5 ? 3 : 2;
+        const count = Math.floor(Math.random() * maxCount) + 1;
+        const singleW = isLarge ? 20 : 14;
+        const h = isLarge ? (currentModeKey === 'moon' ? 48 : 44) : 30;
+        const gap = isLarge ? 2 : 1;
+        obstacles.push({
+          type: 'cactus',
+          isLarge,
+          count,
+          singleW,
+          gap,
+          x: GAME_WIDTH + 20,
+          y: GROUND_Y - h,
+          w: count * singleW + (count - 1) * gap,
+          h
+        });
+      }
+
+      const minGap = mode.minGapBase + currentSpeed * 11;
+      spawnTimer = minGap + Math.random() * 210;
+    }
+
+    function getDinoHitbox() {
+      if (dino.isDucking && dino.isGrounded) {
+        return { x: dino.x + 8, y: GROUND_Y - 22, w: 42, h: 20 };
+      }
+      return { x: dino.x + 10, y: dino.y + 6, w: 26, h: 34 };
+    }
+
+    function checkCollision(obs) {
+      if (isInvincible) return false;
+      const d = getDinoHitbox();
+      const pad = obs.type === 'ptero' ? 4 : 3;
+      return (
+        d.x < obs.x + obs.w - pad &&
+        d.x + d.w > obs.x + pad &&
+        d.y < obs.y + obs.h - pad &&
+        d.y + d.h > obs.y + pad
+      );
+    }
+
+    // AUTO / BOT 모드 AI 판단
+    function runBotAI() {
+      if (!MODES[currentModeKey].isBot || gameState !== 'PLAYING') return;
+
+      const dinoRight = dino.x + 36;
+      let nearest = null;
+      let nearestDist = Infinity;
+
+      for (const obs of obstacles) {
+        const dist = obs.x - dinoRight;
+        if (dist > -18 && dist < nearestDist) {
+          nearestDist = dist;
+          nearest = obs;
+        }
+      }
+
+      if (!nearest) {
+        dino.isDucking = false;
+        return;
+      }
+
+      const reactDist = 42 + currentSpeed * 6.5;
+
+      if (nearest.type === 'ptero') {
+        const pteroBottom = nearest.y + nearest.h;
+        // 높은 익룡은 무시, 중간 익룡은 숙이기, 낮은 익룡은 점프
+        if (pteroBottom < GROUND_Y - 38) {
+          dino.isDucking = false;
+        } else if (pteroBottom <= GROUND_Y - 22) {
+          if (nearestDist < reactDist + 20) {
+            dino.isDucking = true;
+            if (!dino.isGrounded) dino.vy = Math.max(dino.vy, MODES[currentModeKey].dropVel);
+          }
+        } else if (nearestDist < reactDist && dino.isGrounded) {
+          dino.vy = MODES[currentModeKey].jumpVel;
+          dino.isGrounded = false;
+          dino.isDucking = false;
+        }
+      } else {
+        // 선인장 점프
+        if (nearestDist < reactDist && dino.isGrounded) {
+          dino.vy = MODES[currentModeKey].jumpVel;
+          dino.isGrounded = false;
+          dino.isDucking = false;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. 게임 시작 / 점프 / 게임오버 / 입력
+    // =========================================================================
+    function startGame() {
+      const mode = MODES[currentModeKey];
+      gameState = 'PLAYING';
+      startHint.style.display = 'none';
+      currentSpeed = mode.startSpeed;
+      distance = 0;
+      score = 0;
+      lastMilestone = 0;
+      flashTimer = 0;
+      shakeTimer = 0;
+      isNight = false;
+      obstacles = [];
+      particles = [];
+      speedLines = [];
+      spawnTimer = 240;
+
+      dino.y = GROUND_Y - 44;
+      dino.vy = 0;
+      dino.isGrounded = true;
+      dino.isDucking = keys.down;
+      dino.runTimer = 0;
+      dino.runFrame = 0;
+
+      hudScore.textContent = '00000';
+      applyThemeVisuals();
+    }
+
+    function triggerJump() {
+      if (gameState === 'IDLE' || gameState === 'GAMEOVER') {
+        startGame();
+        return;
+      }
+      if (gameState === 'PLAYING' && dino.isGrounded) {
+        dino.vy = MODES[currentModeKey].jumpVel;
+        dino.isGrounded = false;
+        dino.isDucking = false;
+        spawnDust(dino.x + 16, GROUND_Y, 5);
+        sound.playJump();
+      }
+    }
+
+    function triggerGameOver() {
+      gameState = 'GAMEOVER';
+      shakeTimer = 18;
+      shakeIntensity = 6;
+      spawnCrashParticles(dino.x + 22, dino.y + 20);
+      sound.playGameOver();
+
+      if (score > highScore) {
+        highScore = score;
+        hudHi.textContent = String(highScore).padStart(5, '0');
+        try {
+          localStorage.setItem('trex_sprint_hi', String(highScore));
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement === speedInput) return;
+      if (e.code === 'Space' || e.code === 'ArrowUp') {
+        e.preventDefault();
+        triggerJump();
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        keys.down = true;
+        if (gameState === 'PLAYING') {
+          if (dino.isGrounded) dino.isDucking = true;
+          else dino.vy = Math.max(dino.vy, MODES[currentModeKey].dropVel);
+        }
+      } else if (e.code === 'KeyR') {
+        startGame();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowDown') {
+        keys.down = false;
+        dino.isDucking = false;
+      }
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (gameState === 'GAMEOVER') startGame();
+      else triggerJump();
+    });
+
+    mobileJumpBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      triggerJump();
+    });
+    mobileDuckBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      keys.down = true;
+      if (gameState === 'PLAYING') {
+        if (dino.isGrounded) dino.isDucking = true;
+        else dino.vy = Math.max(dino.vy, MODES[currentModeKey].dropVel);
+      }
+    });
+    mobileDuckBtn.addEventListener('pointerup', () => {
+      keys.down = false;
+      dino.isDucking = false;
+    });
+    mobileDuckBtn.addEventListener('pointerleave', () => {
+      keys.down = false;
+      dino.isDucking = false;
+    });
+
+    // =========================================================================
+    // 9. 물리 시뮬레이션 (Sub-stepping으로 1000x 터널링 방지)
+    // =========================================================================
+    function stepSimulation(stepFrames) {
+      if (gameState !== 'PLAYING') return;
+      const mode = MODES[currentModeKey];
+
+      if (currentSpeed < mode.maxSpeed) {
+        currentSpeed += mode.accel * stepFrames;
+      }
+
+      const moveDist = currentSpeed * stepFrames;
+      distance += moveDist;
+      groundOffset = (groundOffset + moveDist) % GAME_WIDTH;
+
+      const newScore = Math.floor(distance * 0.05);
+      if (newScore > score) {
+        score = newScore;
+        hudScore.textContent = String(score).padStart(5, '0');
+
+        const milestone = Math.floor(score / 100) * 100;
+        if (milestone > 0 && milestone > lastMilestone) {
+          lastMilestone = milestone;
+          flashTimer = 85;
+          sound.playPoint();
+        }
+
+        const nightPhase = Math.floor(score / 700) % 2 === 1;
+        if (nightPhase !== isNight) {
+          isNight = nightPhase;
+          applyThemeVisuals();
+        }
+      }
+
+      runBotAI();
+
+      if (!dino.isGrounded) {
+        dino.vy += mode.gravity * stepFrames;
+        dino.y += dino.vy * stepFrames;
+        if (dino.y >= GROUND_Y - 44) {
+          dino.y = GROUND_Y - 44;
+          dino.vy = 0;
+          dino.isGrounded = true;
+          spawnDust(dino.x + 18, GROUND_Y, 6);
+          if (keys.down) dino.isDucking = true;
+        }
+      } else {
+        dino.runTimer += stepFrames;
+        if (dino.runTimer >= 6) {
+          dino.runTimer = 0;
+          dino.runFrame = dino.runFrame === 0 ? 1 : 0;
+          if (Math.random() < 0.35 && speedMultiplier <= 20) {
+            spawnDust(dino.x + 12, GROUND_Y, 1);
+          }
+        }
+      }
+
+      for (const c of clouds) {
+        c.x -= moveDist * 0.12;
+        if (c.x < -60) {
+          c.x = GAME_WIDTH + Math.random() * 120;
+          c.y = 20 + Math.random() * 45;
+        }
+      }
+      if (document.body.classList.contains('night-mode')) {
+        moonX -= moveDist * 0.03;
+        if (moonX < -40) moonX = GAME_WIDTH + 40;
+      }
+
+      spawnTimer -= moveDist;
+      if (spawnTimer <= 0) spawnObstacle();
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
+        obs.x -= moveDist;
+        if (obs.type === 'ptero') {
+          obs.wingTimer += stepFrames;
+          if (obs.wingTimer >= 12) {
+            obs.wingTimer = 0;
+            obs.wingFrame = obs.wingFrame === 0 ? 1 : 0;
+          }
+        }
+        if (checkCollision(obs)) {
+          triggerGameOver();
+          return;
+        }
+        if (obs.x + obs.w < -40) obstacles.splice(i, 1);
+      }
+
+      tpsCounter++;
+    }
+
+    let lastTimestamp = 0;
+
+    function update(dtMs) {
+      const clampedDt = Math.min(dtMs, 100);
+      const baseFrames = clampedDt / (1000 / 60);
+
+      const activeNight = document.body.classList.contains('night-mode');
+      nightOpacity += ((activeNight ? 1 : 0) - nightOpacity) * Math.min(1, baseFrames * 0.08);
+      if (flashTimer > 0) flashTimer = Math.max(0, flashTimer - baseFrames);
+
+      updateEffects(baseFrames);
+
+      if (gameState === 'IDLE') {
+        dino.blinkTimer += baseFrames;
+        if (!dino.isBlinking && dino.blinkTimer > 180) {
+          dino.isBlinking = true;
+          dino.blinkTimer = 0;
+        } else if (dino.isBlinking && dino.blinkTimer > 10) {
+          dino.isBlinking = false;
+          dino.blinkTimer = 0;
+        }
+        return;
+      }
+
+      if (gameState === 'PLAYING') {
+        const totalFrames = baseFrames * speedMultiplier;
+        const subSteps = Math.max(1, Math.min(200, Math.ceil(totalFrames / 0.5)));
+        const stepFrames = totalFrames / subSteps;
+
+        for (let s = 0; s < subSteps; s++) {
+          stepSimulation(stepFrames);
+          if (gameState !== 'PLAYING') break;
+        }
+
+        const pxPerSec = currentSpeed * speedMultiplier * 60;
+        hudSpeed.textContent = `${pxPerSec >= 1000 ? Math.round(pxPerSec).toLocaleString() : pxPerSec.toFixed(1)} px/s`;
+        subStepText.textContent = `Sub-step: ${subSteps}`;
+      }
+
+      fpsCounter++;
+      const now = performance.now();
+      if (now - lastFpsTime >= 500) {
+        displayFps = Math.round((fpsCounter * 1000) / (now - lastFpsTime));
+        displayTps = Math.round((tpsCounter * 1000) / (now - lastFpsTime));
+        hudFps.textContent = `${displayFps} / ${displayTps}`;
+        fpsCounter = 0;
+        tpsCounter = 0;
+        lastFpsTime = now;
+      }
+    }
+
+    // =========================================================================
+    // 10. 렌더링
+    // =========================================================================
+    function drawCloud(x, y, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.floor(x + 12), Math.floor(y), 20, 4);
+      ctx.fillRect(Math.floor(x + 6), Math.floor(y + 4), 32, 4);
+      ctx.fillRect(Math.floor(x), Math.floor(y + 8), 44, 5);
+    }
+
+    function drawCactus(obs, color) {
+      ctx.fillStyle = color;
+      for (let i = 0; i < obs.count; i++) {
+        const x = Math.floor(obs.x + i * (obs.singleW + obs.gap));
+        const y = Math.floor(obs.y);
+        const w = obs.singleW;
+        const h = obs.h;
+        const trunkW = obs.isLarge ? 6 : 4;
+        const trunkX = x + Math.floor((w - trunkW) / 2);
+        ctx.fillRect(trunkX, y, trunkW, h);
+        const leftArmH = obs.isLarge ? 16 : 11;
+        const leftArmY = y + Math.floor(h * 0.25);
+        ctx.fillRect(x, leftArmY, Math.floor((w - trunkW) / 2), 4);
+        ctx.fillRect(x, leftArmY - 6, 3, leftArmH - 4);
+        const rightArmY = y + Math.floor(h * 0.18);
+        const rightX = trunkX + trunkW;
+        ctx.fillRect(rightX, rightArmY, Math.floor((w - trunkW) / 2), 4);
+        ctx.fillRect(x + w - 3, rightArmY - 8, 3, leftArmH);
+      }
+    }
+
+    function render() {
+      const dark = document.body.classList.contains('night-mode');
+      const bgColor = dark ? '#111113' : '#ffffff';
+      const fgColor = dark ? '#f4f4f5' : '#535353';
+      const cloudColor = dark ? '#27272a' : '#e4e4e7';
+
+      ctx.save();
+      if (shakeTimer > 0) {
+        const dx = (Math.random() - 0.5) * shakeIntensity * (shakeTimer / 18);
+        const dy = (Math.random() - 0.5) * shakeIntensity * (shakeTimer / 18);
+        ctx.translate(dx, dy);
+      }
+
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(-10, -10, GAME_WIDTH + 20, GAME_HEIGHT + 20);
+
+      // 고배속 속도선
+      if (speedLines.length > 0) {
+        ctx.strokeStyle = dark ? '#a1a1aa' : '#71717a';
+        ctx.lineWidth = 1.5;
+        for (const l of speedLines) {
+          ctx.globalAlpha = l.alpha;
+          ctx.beginPath();
+          ctx.moveTo(l.x, l.y);
+          ctx.lineTo(l.x + l.len, l.y);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // 밤하늘 별 & 달
+      if (nightOpacity > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = nightOpacity;
+        ctx.fillStyle = '#e5e5e5';
+        for (const s of stars) {
+          ctx.fillRect(s.x, s.y, s.size, s.size);
+        }
+        ctx.beginPath();
+        ctx.arc(moonX, 32, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = bgColor;
+        ctx.beginPath();
+        ctx.arc(moonX + 4.5, 30, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const c of clouds) drawCloud(c.x, c.y, cloudColor);
+
+      // 지면
+      ctx.fillStyle = fgColor;
+      ctx.fillRect(0, GROUND_Y, GAME_WIDTH, 1.5);
+      for (const b of groundBumps) {
+        let bx = (b.x - groundOffset) % GAME_WIDTH;
+        if (bx < 0) bx += GAME_WIDTH;
+        ctx.fillRect(Math.floor(bx), GROUND_Y + b.yOffset, b.w, 1.5);
+      }
+
+      // 먼지/파편 파티클
+      ctx.fillStyle = fgColor;
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife) * 0.7;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+      ctx.globalAlpha = 1;
+
+      // 장애물
+      for (const obs of obstacles) {
+        if (obs.type === 'cactus') drawCactus(obs, fgColor);
+        else drawPixelMatrix(ctx, obs.wingFrame === 0 ? PTERO_1 : PTERO_2, obs.x, obs.y, 1.9, fgColor);
+
+        if (showHitbox) {
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
+        }
+      }
+
+      // 공룡
+      if (dino.isDucking && dino.isGrounded && gameState === 'PLAYING') {
+        drawPixelMatrix(ctx, dino.runFrame === 0 ? TREX_DUCK_1 : TREX_DUCK_2, dino.x, GROUND_Y - 24, 2, fgColor);
+      } else {
+        const headAndBody = [...TREX_BODY];
+        if (gameState === 'IDLE' && dino.isBlinking) {
+          headAndBody[2] = TREX_BLINK_ROW;
+        } else if (gameState === 'GAMEOVER') {
+          headAndBody[0] = TREX_CRASH_HEAD[0];
+          headAndBody[1] = TREX_CRASH_HEAD[1];
+          headAndBody[2] = TREX_CRASH_HEAD[2];
+          headAndBody[3] = TREX_CRASH_HEAD[3];
+        }
+        let legs = TREX_LEGS_IDLE;
+        if (gameState === 'PLAYING' && dino.isGrounded) {
+          legs = dino.runFrame === 0 ? TREX_LEGS_RUN1 : TREX_LEGS_RUN2;
+        }
+        drawPixelMatrix(ctx, [...headAndBody, ...legs], dino.x, dino.y, 2, fgColor);
+      }
+
+      if (showHitbox) {
+        const hb = getDinoHitbox();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(hb.x, hb.y, hb.w, hb.h);
+      }
+
+      // 캔버스 내부 점수 표시 (Sprint 폰트)
+      ctx.font = '14px "Sprint", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = fgColor;
+      const showScore = flashTimer <= 0 || Math.floor(flashTimer / 12) % 2 === 0;
+      if (showScore) {
+        ctx.fillText(String(score).padStart(5, '0'), GAME_WIDTH - 16, 26);
+      }
+      if (highScore > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.55;
+        ctx.fillText(`HI ${String(highScore).padStart(5, '0')}`, GAME_WIDTH - 86, 26);
+        ctx.restore();
+      }
+
+      // 게임 오버 오버레이
+      if (gameState === 'GAMEOVER') {
+        ctx.textAlign = 'center';
+        ctx.font = '22px "Sprint", sans-serif';
+        ctx.fillStyle = fgColor;
+        ctx.fillText('GAME OVER', GAME_WIDTH / 2, 66);
+
+        const iconSize = 2;
+        const iconW = RESTART_ICON[0].length * iconSize;
+        drawPixelMatrix(ctx, RESTART_ICON, GAME_WIDTH / 2 - iconW / 2, 80, iconSize, fgColor);
+      }
+
+      ctx.restore();
+    }
+
+    function gameLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+      update(dt);
+      render();
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener('load', () => {
+      setSpeedMultiplier(1, 'init');
+      applyThemeVisuals();
+      requestAnimationFrame(gameLoop);
+    });
+  </script>
+</body>
+</html>
