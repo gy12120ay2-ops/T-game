@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>T-REX SPRINT INFINITY (12 Modes & 0.1x ~ 10000x)</title>
+  <title>T-REX SPRINT SINGULARITY (16 Modes & 0.01x ~ 1,000,000x)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @font-face {
@@ -53,6 +53,10 @@
     body.mode-hyper { --accent: #22d3ee; }
     body.mode-noduck { --accent: #f43f5e; }
     body.mode-zen { --accent: #34d399; }
+    body.mode-boss { --accent: #dc2626; }
+    body.mode-shrink { --accent: #14b8a6; }
+    body.mode-windstorm { --accent: #60a5fa; }
+    body.mode-rhythm { --accent: #c084fc; }
 
     body {
       background-color: var(--bg-page);
@@ -79,13 +83,13 @@
       display: block;
     }
 
-    /* Logarithmic Speed Slider */
+    /* Logarithmic Speed Slider (-2 => 0.01x, 6 => 1,000,000x) */
     input[type="range"].speed-slider {
       -webkit-appearance: none;
       appearance: none;
       height: 12px;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #38bdf8 0%, #22c55e 22%, #f59e0b 48%, #ef4444 74%, #c026d3 100%);
+      background: linear-gradient(90deg, #60a5fa 0%, #38bdf8 18%, #22c55e 36%, #f59e0b 56%, #ef4444 76%, #c026d3 90%, #f472b6 100%);
       outline: none;
       box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.3);
     }
@@ -176,7 +180,7 @@
 
   <!-- Milestone Toast Banner -->
   <div id="milestoneToast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 px-5 py-2.5 rounded-2xl bg-slate-900/95 text-amber-300 border border-amber-400/40 shadow-2xl text-sm sm:text-base tracking-wide whitespace-nowrap">
-    🏆 MILESTONE REACHED!
+    MILESTONE REACHED!
   </div>
 
   <div class="w-full max-w-5xl flex flex-col gap-3.5">
@@ -184,12 +188,12 @@
     <!-- Header & Utility Toggles -->
     <header class="w-full flex flex-wrap items-center justify-between gap-3 px-1">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-fuchsia-600 text-white flex items-center justify-center text-xl shadow-lg">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 via-fuchsia-600 to-rose-500 text-white flex items-center justify-center text-xl shadow-lg">
           🦖
         </div>
         <div>
-          <h1 class="text-lg sm:text-2xl tracking-wider leading-tight">T-REX SPRINT INFINITY</h1>
-          <p class="text-[11px] sm:text-xs muted">12 게임 모드 · 0.1x ~ 10000x 초고배속 · 무결점 예측형 AI</p>
+          <h1 class="text-lg sm:text-2xl tracking-wider leading-tight">T-REX SPRINT SINGULARITY</h1>
+          <p class="text-[11px] sm:text-xs muted">16 게임 모드 · 0.01x ~ 1,000,000x · 적응형 시공간 스텝 · 무결점 AI</p>
         </div>
       </div>
 
@@ -206,7 +210,7 @@
 
         <label class="toggle-pill px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">
           <input id="invincibleToggle" type="checkbox" class="w-3.5 h-3.5 accent-emerald-500 cursor-pointer" />
-          <span>무적</span>
+          <span>GOD MODE</span>
         </label>
 
         <label class="toggle-pill px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-sm">
@@ -216,9 +220,9 @@
       </div>
     </header>
 
-    <!-- 12 Game Modes Selector -->
+    <!-- 16 Game Modes Selector -->
     <div class="card rounded-2xl p-2.5 shadow-md flex flex-col gap-2">
-      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1.5 w-full">
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 w-full">
         <button type="button" data-mode="classic" class="mode-tab active py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">CLASSIC</button>
         <button type="button" data-mode="extreme" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">EXTREME</button>
         <button type="button" data-mode="moon" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">MOON</button>
@@ -231,8 +235,12 @@
         <button type="button" data-mode="hyper" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">HYPER</button>
         <button type="button" data-mode="noduck" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">NO DUCK</button>
         <button type="button" data-mode="zen" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">ZEN</button>
+        <button type="button" data-mode="boss" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">BOSS RUSH</button>
+        <button type="button" data-mode="shrink" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">SHRINK</button>
+        <button type="button" data-mode="windstorm" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">WINDSTORM</button>
+        <button type="button" data-mode="rhythm" class="mode-tab py-2 px-2 rounded-xl text-[11px] sm:text-xs tracking-wide cursor-pointer">RHYTHM</button>
       </div>
-      <div class="flex items-center justify-between px-1.5 text-[11px] sm:text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1.5 text-[11px] sm:text-xs">
         <span class="muted">현재 모드: <strong id="modeDescText" class="text-[var(--text-main)]">CLASSIC — 오리지널 크롬 공룡 물리 엔진</strong></span>
         <span id="specialHudBadge" class="hidden px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-400/30 text-[11px]">60.0s</span>
       </div>
@@ -248,6 +256,7 @@
           <span>COMBO: <strong id="hudCombo" class="text-amber-400">0</strong></span>
           <span>FPS: <strong id="hudFps">60</strong></span>
           <span class="hidden sm:inline muted">TPS: <strong id="hudTps">60</strong></span>
+          <span class="hidden md:inline muted">STEPS: <strong id="hudSteps">1</strong></span>
         </div>
         <div class="flex items-center gap-3">
           <span class="muted">HI: <strong id="hudHi">00000</strong></span>
@@ -272,54 +281,56 @@
       </div>
     </div>
 
-    <!-- Speed Multiplier Panel (0.1x ~ 10000x) -->
+    <!-- Speed Multiplier Panel (0.01x ~ 1,000,000x) -->
     <div class="card w-full rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-lg">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <span class="text-sm sm:text-base">배속 컨트롤</span>
           <span id="speedBadge" class="text-xs sm:text-sm px-3 py-1 rounded-lg bg-slate-900 text-emerald-400 border border-slate-700">
-            1.0x
+            1x
+          </span>
+          <span id="tierBadge" class="text-[11px] sm:text-xs px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-400/30">
+            NORMAL
           </span>
           <span id="subStepText" class="text-[11px] sm:text-xs muted">
-            Sub-step: 1
+            Space-Time: 1x
           </span>
         </div>
 
         <div class="flex items-center gap-2">
           <label for="speedInput" class="text-xs muted">직접 입력</label>
-          <input id="speedInput" type="number" min="0.1" max="10000" step="any" value="1"
-            class="w-24 px-2.5 py-1 text-sm text-right rounded-lg border border-[var(--border-card)] bg-[var(--accent-soft)] focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <input id="speedInput" type="number" min="0.01" max="1000000" step="any" value="1"
+            class="w-28 px-2.5 py-1 text-sm text-right rounded-lg border border-[var(--border-card)] bg-[var(--accent-soft)] focus:outline-none focus:ring-2 focus:ring-sky-500" />
           <span class="text-xs muted">x</span>
         </div>
       </div>
 
-      <!-- Logarithmic Range: -1 (0.1x) to 4 (10000x) -->
+      <!-- Logarithmic Range: -2 (0.01x) to 6 (1,000,000x) -->
       <div class="flex flex-col gap-1.5">
-        <input id="speedSlider" type="range" min="-1" max="4" step="0.001" value="0" class="speed-slider w-full cursor-pointer" />
+        <input id="speedSlider" type="range" min="-2" max="6" step="0.001" value="0" class="speed-slider w-full cursor-pointer" />
         <div class="flex justify-between text-[10px] sm:text-[11px] muted px-0.5">
+          <span>0.01x</span>
           <span>0.1x</span>
           <span>1x</span>
-          <span>10x</span>
           <span>100x</span>
-          <span>1000x</span>
-          <span>10000x</span>
+          <span>10k</span>
+          <span>1M</span>
         </div>
       </div>
 
-      <!-- Quick Presets -->
+      <!-- Required Quick Presets -->
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="text-xs muted mr-1">프리셋</span>
-        <button type="button" data-speed="0.1" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">0.1x</button>
-        <button type="button" data-speed="0.5" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">0.5x</button>
-        <button type="button" data-speed="1" class="preset-btn active px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">1x</button>
-        <button type="button" data-speed="2" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">2x</button>
-        <button type="button" data-speed="5" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">5x</button>
-        <button type="button" data-speed="10" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">10x</button>
-        <button type="button" data-speed="50" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">50x</button>
-        <button type="button" data-speed="100" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">100x</button>
-        <button type="button" data-speed="1000" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">1000x</button>
-        <button type="button" data-speed="5000" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">5000x</button>
-        <button type="button" data-speed="10000" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">10000x</button>
+        <button type="button" data-speed="0.01" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">0.01</button>
+        <button type="button" data-speed="0.1" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">0.1</button>
+        <button type="button" data-speed="0.5" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">0.5</button>
+        <button type="button" data-speed="1" class="preset-btn active px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">1</button>
+        <button type="button" data-speed="5" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">5</button>
+        <button type="button" data-speed="50" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">50</button>
+        <button type="button" data-speed="1000" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">1000</button>
+        <button type="button" data-speed="10000" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">10000</button>
+        <button type="button" data-speed="100000" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">100000</button>
+        <button type="button" data-speed="1000000" class="preset-btn px-2.5 py-1 text-[11px] rounded-lg cursor-pointer">1000000</button>
       </div>
     </div>
 
@@ -372,6 +383,8 @@
       playDoubleJump() { this.init(); this.playTone(380, 780, 0.09, 'triangle', 0.055); }
       playFlip() { this.init(); this.playTone(460, 220, 0.08, 'sawtooth', 0.035); }
       playNearMiss() { this.init(); this.playTone(720, 1080, 0.07, 'sine', 0.045); }
+      playBeatHit() { this.init(); this.playTone(520, 960, 0.08, 'triangle', 0.05); }
+      playBossWave() { this.init(); this.playTone(140, 75, 0.22, 'sawtooth', 0.05); }
       playModeSwitch() { this.init(); this.playTone(340, 510, 0.055, 'triangle', 0.035); }
       playPoint() {
         this.init();
@@ -461,13 +474,13 @@
     ];
 
     // =========================================================================
-    // 3. 12 Playable Game Modes Configuration
+    // 3. 16 Playable Game Modes Configuration
     // =========================================================================
     const MODES = {
       classic:    { label: 'CLASSIC',      desc: '오리지널 크롬 공룡 물리 엔진', gravity: 0.6, jumpVel: -11.6, dropVel: 11.5, startSpeed: 6, maxSpeed: 13, accel: 0.001, minGapBase: 245, pteroScore: 300, pteroChance: 0.25 },
       extreme:    { label: 'EXTREME',      desc: '고배속 시작 · 촘촘한 스폰 · 저공 익룡', gravity: 0.72, jumpVel: -12.2, dropVel: 14, startSpeed: 9.5, maxSpeed: 18, accel: 0.0022, minGapBase: 195, pteroScore: 0, pteroChance: 0.42 },
       moon:       { label: 'MOON',         desc: '달 저중력 · 긴 체공 시간 · 우주 배경', gravity: 0.28, jumpVel: -8.8, dropVel: 8.5, startSpeed: 5.5, maxSpeed: 11.5, accel: 0.0008, minGapBase: 270, pteroScore: 200, pteroChance: 0.3, forceNight: true },
-      bot:        { label: 'AUTO / BOT',   desc: '10000x에서도 생존하는 예측형 AI 플레이', gravity: 0.62, jumpVel: -11.8, dropVel: 15, startSpeed: 6, maxSpeed: 14, accel: 0.0012, minGapBase: 240, pteroScore: 150, pteroChance: 0.32, isBot: true },
+      bot:        { label: 'AUTO / BOT',   desc: '1,000,000x에서도 생존하는 예측형 AI 플레이', gravity: 0.62, jumpVel: -11.8, dropVel: 15, startSpeed: 6, maxSpeed: 14, accel: 0.0012, minGapBase: 240, pteroScore: 150, pteroChance: 0.32, isBot: true },
       double:     { label: 'DOUBLE JUMP',  desc: '공중 2단 점프 & 충격파 링 이펙트', gravity: 0.6, jumpVel: -11.0, dropVel: 12, startSpeed: 6.2, maxSpeed: 13.5, accel: 0.0011, minGapBase: 235, pteroScore: 180, pteroChance: 0.3, maxJumps: 2 },
       mirror:     { label: 'MIRROR',       desc: '좌우 반전 미러 월드 챌린지', gravity: 0.6, jumpVel: -11.6, dropVel: 11.5, startSpeed: 6, maxSpeed: 13, accel: 0.001, minGapBase: 245, pteroScore: 250, pteroChance: 0.28, isMirror: true },
       chaos:      { label: 'CHAOS',        desc: '중력 · 속도 · 밤낮이 주기적으로 뒤바뀜', gravity: 0.6, jumpVel: -11.6, dropVel: 12.5, startSpeed: 6.5, maxSpeed: 16, accel: 0.0015, minGapBase: 225, pteroScore: 100, pteroChance: 0.35, isChaos: true },
@@ -475,7 +488,11 @@
       gravity:    { label: 'GRAVITY FLIP', desc: '점프로 천장↔바닥 중력 반전', gravity: 0.65, jumpVel: 0, dropVel: 12, startSpeed: 6.2, maxSpeed: 13.5, accel: 0.0011, minGapBase: 245, pteroScore: 180, pteroChance: 0.28, isGravityFlip: true },
       hyper:      { label: 'HYPER',        desc: '기본 5x 초고속 · 네온 워프 에너지', gravity: 0.68, jumpVel: -12.0, dropVel: 14, startSpeed: 11.5, maxSpeed: 20, accel: 0.002, minGapBase: 220, pteroScore: 0, pteroChance: 0.38, isHyper: true, forceNight: true },
       noduck:     { label: 'NO DUCK',      desc: '숙이기 금지 · 오직 점프만으로 생존', gravity: 0.6, jumpVel: -11.8, dropVel: 12, startSpeed: 6, maxSpeed: 13.5, accel: 0.001, minGapBase: 245, pteroScore: 200, pteroChance: 0.3, noDuck: true },
-      zen:        { label: 'ZEN',          desc: '무적 무한 힐링 질주 · 풀 이펙트', gravity: 0.55, jumpVel: -11.2, dropVel: 11, startSpeed: 6, maxSpeed: 13, accel: 0.0009, minGapBase: 250, pteroScore: 200, pteroChance: 0.3, isZen: true }
+      zen:        { label: 'ZEN',          desc: '무적 무한 힐링 질주 · 풀 이펙트', gravity: 0.55, jumpVel: -11.2, dropVel: 11, startSpeed: 6, maxSpeed: 13, accel: 0.0009, minGapBase: 250, pteroScore: 200, pteroChance: 0.3, isZen: true },
+      boss:       { label: 'BOSS RUSH',    desc: '주기적 메가 선인장 & 익룡 편대 보스 웨이브', gravity: 0.64, jumpVel: -12.0, dropVel: 13, startSpeed: 6.8, maxSpeed: 15.5, accel: 0.0013, minGapBase: 230, pteroScore: 80, pteroChance: 0.35, isBossRush: true, forceNight: true },
+      shrink:     { label: 'SHRINK',       desc: '공룡과 장애물의 크기·히트박스가 리듬감 있게 펄스', gravity: 0.6, jumpVel: -11.5, dropVel: 12, startSpeed: 6.4, maxSpeed: 14, accel: 0.0012, minGapBase: 235, pteroScore: 150, pteroChance: 0.3, isShrink: true },
+      windstorm:  { label: 'WINDSTORM',    desc: '순풍/역풍 돌풍이 체공 궤적과 착지 타이밍을 교란', gravity: 0.62, jumpVel: -11.7, dropVel: 12.5, startSpeed: 6.5, maxSpeed: 14.5, accel: 0.0012, minGapBase: 240, pteroScore: 140, pteroChance: 0.32, isWindstorm: true },
+      rhythm:     { label: 'RHYTHM',       desc: '비트 펄스 링 타이밍 점프로 콤보 배율 폭발', gravity: 0.6, jumpVel: -11.6, dropVel: 12, startSpeed: 6.6, maxSpeed: 14, accel: 0.0011, minGapBase: 235, pteroScore: 160, pteroChance: 0.3, isRhythm: true }
     };
 
     // =========================================================================
@@ -485,6 +502,8 @@
     const GAME_HEIGHT = 176;
     const GROUND_Y = 148;
     const CEIL_Y = 26;
+    const MIN_SPEED = 0.01;
+    const MAX_SPEED = 1000000;
 
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
@@ -500,12 +519,14 @@
     const hudCombo = document.getElementById('hudCombo');
     const hudFps = document.getElementById('hudFps');
     const hudTps = document.getElementById('hudTps');
+    const hudSteps = document.getElementById('hudSteps');
     const hudHi = document.getElementById('hudHi');
     const hudScore = document.getElementById('hudScore');
 
     const speedSlider = document.getElementById('speedSlider');
     const speedInput = document.getElementById('speedInput');
     const speedBadge = document.getElementById('speedBadge');
+    const tierBadge = document.getElementById('tierBadge');
     const subStepText = document.getElementById('subStepText');
     const presetButtons = document.querySelectorAll('.preset-btn');
     const modeTabs = document.querySelectorAll('.mode-tab');
@@ -547,10 +568,20 @@
     let timeRemaining = 60;
     let chaosTimer = 0;
     let chaosGravityMul = 1;
-    let gravityDir = 1; // 1 = floor, -1 = ceiling
+    let gravityDir = 1;
+
+    // Mode-specific dynamic state
+    let bossWave = 1;
+    let bossHp = 100;
+    let bossMaxHp = 100;
+    let bossSpawnCount = 0;
+    let windForce = 0;
+    let windTimer = 0;
+    let rhythmPhase = 0;
+    let pulseScale = 1;
 
     let highScore = 0;
-    try { highScore = parseInt(localStorage.getItem('trex_sprint_inf_hi') || '0', 10) || 0; } catch (e) {}
+    try { highScore = parseInt(localStorage.getItem('trex_sprint_sing_hi') || '0', 10) || 0; } catch (e) {}
     hudHi.textContent = String(highScore).padStart(5, '0');
 
     let lastMilestone = 0;
@@ -574,7 +605,7 @@
     let speedLines = [];
     let afterimages = [];
     let floatingTexts = [];
-    let spawnTimer = 0;
+    let spawnTimer = 240;
 
     const dino = {
       x: 48,
@@ -592,9 +623,10 @@
     const keys = { down: false };
     let fpsCounter = 0;
     let tpsCounter = 0;
+    let lastStepsDisplay = 1;
     let lastFpsTime = performance.now();
 
-    const MILESTONES = [100, 500, 1000, 5000, 10000];
+    const MILESTONES = [100, 500, 1000, 5000, 10000, 100000];
 
     function showToast(text) {
       milestoneToast.textContent = text;
@@ -604,7 +636,7 @@
     }
 
     // =========================================================================
-    // 5. UI Controls, Themes, Modes & Speed Multiplier (0.1x ~ 10000x)
+    // 5. UI Controls, Themes, Modes & Speed Multiplier (0.01x ~ 1,000,000x)
     // =========================================================================
     function applyThemeVisuals() {
       const activeNight = manualNight || isNight || MODES[currentModeKey].forceNight;
@@ -634,7 +666,8 @@
       hudMode.textContent = MODES[modeKey].label;
       modeDescText.textContent = `${MODES[modeKey].label} — ${MODES[modeKey].desc}`;
       aiBadge.classList.toggle('hidden', !MODES[modeKey].isBot);
-      specialHudBadge.classList.toggle('hidden', !MODES[modeKey].timeLimit && !MODES[modeKey].isChaos);
+      const showSpecial = Boolean(MODES[modeKey].timeLimit || MODES[modeKey].isChaos || MODES[modeKey].isBossRush || MODES[modeKey].isWindstorm);
+      specialHudBadge.classList.toggle('hidden', !showSpecial);
       applyThemeVisuals();
 
       if (gameState === 'PLAYING' || gameState === 'GAMEOVER') startGame();
@@ -643,8 +676,18 @@
 
     modeTabs.forEach((btn) => btn.addEventListener('click', () => selectMode(btn.dataset.mode)));
 
+    function getSpeedTier(eff) {
+      if (eff < 0.75) return { label: 'BULLET', cls: 'bg-blue-500/20 text-blue-300 border-blue-400/40' };
+      if (eff < 5) return { label: 'NORMAL', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' };
+      if (eff < 100) return { label: 'WARP', cls: 'bg-sky-500/20 text-sky-300 border-sky-400/40' };
+      if (eff < 10000) return { label: 'HYPER', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/40' };
+      if (eff < 100000) return { label: 'LIGHTSPEED', cls: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40' };
+      return { label: 'SINGULARITY', cls: 'bg-rose-500/25 text-rose-300 border-rose-400/50' };
+    }
+
     function formatSpeed(val) {
-      if (val >= 100) return Math.round(val).toString();
+      if (val >= 1000000) return '1000000';
+      if (val >= 1000) return Math.round(val).toString();
       if (val >= 10) return Number(val.toFixed(1)).toString();
       return Number(val.toFixed(2)).toString();
     }
@@ -652,7 +695,7 @@
     function setSpeedMultiplier(rawVal, source = 'other') {
       let val = parseFloat(rawVal);
       if (isNaN(val)) return;
-      val = Math.max(0.1, Math.min(10000, val));
+      val = Math.max(MIN_SPEED, Math.min(MAX_SPEED, val));
       speedMultiplier = val;
 
       const formatted = formatSpeed(val);
@@ -660,16 +703,21 @@
       if (source !== 'slider') speedSlider.value = Math.log10(val).toFixed(3);
       if (source !== 'input') speedInput.value = formatted;
 
+      const eff = val * (MODES[currentModeKey].isHyper ? 5 : 1);
+      const tier = getSpeedTier(eff);
+      tierBadge.textContent = tier.label;
+      tierBadge.className = `text-[11px] sm:text-xs px-2.5 py-1 rounded-lg border ${tier.cls}`;
+
       presetButtons.forEach((btn) => {
         const pVal = parseFloat(btn.dataset.speed);
-        btn.classList.toggle('active', Math.abs(pVal - val) < 0.001);
+        btn.classList.toggle('active', Math.abs(pVal - val) < 0.0001);
       });
     }
 
     speedSlider.addEventListener('input', (e) => setSpeedMultiplier(Math.pow(10, parseFloat(e.target.value)), 'slider'));
     speedInput.addEventListener('input', (e) => {
       const val = parseFloat(e.target.value);
-      if (!isNaN(val) && val >= 0.1 && val <= 10000) setSpeedMultiplier(val, 'input');
+      if (!isNaN(val) && val >= MIN_SPEED && val <= MAX_SPEED) setSpeedMultiplier(val, 'input');
     });
     speedInput.addEventListener('blur', (e) => setSpeedMultiplier(isNaN(parseFloat(e.target.value)) ? 1 : parseFloat(e.target.value), 'blur'));
     presetButtons.forEach((btn) => btn.addEventListener('click', () => setSpeedMultiplier(parseFloat(btn.dataset.speed), 'preset')));
@@ -683,8 +731,8 @@
       }
     }
 
-    function spawnShockwave(x, y, color = null) {
-      shockwaves.push({ x, y, r: 4, maxR: 28, alpha: 0.72, color });
+    function spawnShockwave(x, y, color = null, maxR = 28) {
+      shockwaves.push({ x, y, r: 4, maxR, alpha: 0.72, color });
     }
 
     function spawnCrashParticles(x, y) {
@@ -701,10 +749,11 @@
 
     function getSpeedTierColor() {
       const eff = speedMultiplier * (MODES[currentModeKey].isHyper ? 5 : 1);
-      if (eff >= 10000) return '#e879f9'; // Plasma Magenta
-      if (eff >= 1000)  return '#f43f5e'; // Crimson Warp
-      if (eff >= 100)   return '#f59e0b'; // Solar Amber
-      if (eff >= 5)     return '#38bdf8'; // Hyper Cyan
+      if (eff >= 100000) return '#f472b6'; // Singularity Rose
+      if (eff >= 10000)  return '#e879f9'; // Lightspeed Magenta
+      if (eff >= 1000)   return '#f43f5e'; // Hyper Crimson
+      if (eff >= 100)    return '#f59e0b'; // Solar Amber
+      if (eff >= 5)      return '#38bdf8'; // Warp Cyan
       return null;
     }
 
@@ -720,7 +769,7 @@
 
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const s = shockwaves[i];
-        s.r += 1.9 * baseFrames;
+        s.r += 2.1 * baseFrames;
         s.alpha -= 0.045 * baseFrames;
         if (s.alpha <= 0) shockwaves.splice(i, 1);
       }
@@ -734,7 +783,7 @@
 
       for (let i = afterimages.length - 1; i >= 0; i--) {
         const a = afterimages[i];
-        a.x -= Math.min(22, currentSpeed * 0.95) * baseFrames;
+        a.x -= Math.min(26, currentSpeed * 0.95) * baseFrames;
         a.alpha -= 0.095 * baseFrames;
         if (a.alpha <= 0) afterimages.splice(i, 1);
       }
@@ -746,18 +795,19 @@
           y: dino.y,
           isDucking: dino.isDucking && dino.isGrounded,
           runFrame: dino.runFrame,
-          alpha: Math.min(0.55, 0.22 + Math.log10(eff) * 0.09),
+          scale: pulseScale,
+          alpha: Math.min(0.62, 0.22 + Math.log10(eff) * 0.07),
           color: getSpeedTierColor()
         });
 
-        const chance = Math.min(0.96, 0.32 + Math.log10(eff) * 0.22);
+        const chance = Math.min(0.98, 0.35 + Math.log10(eff) * 0.14);
         if (Math.random() < chance) {
           speedLines.push({
             x: GAME_WIDTH + 10,
             y: 8 + Math.random() * (GAME_HEIGHT - 16),
-            len: 42 + Math.random() * (eff >= 1000 ? 120 : 80),
-            spd: 18 + Math.random() * 20,
-            alpha: 0.18 + Math.random() * 0.38,
+            len: 45 + Math.random() * (eff >= 10000 ? 150 : 90),
+            spd: 20 + Math.random() * 24,
+            alpha: 0.2 + Math.random() * 0.42,
             color: getSpeedTierColor()
           });
         }
@@ -773,12 +823,28 @@
     }
 
     // =========================================================================
-    // 7. Obstacles, Collision, Near Miss & 10000x Predictive AI Bot
+    // 7. Obstacles, Collision, Near Miss & Predictive AI Bot
     // =========================================================================
     function spawnObstacle() {
       const mode = MODES[currentModeKey];
-      const canSpawnPtero = score >= mode.pteroScore && Math.random() < mode.pteroChance;
 
+      if (mode.isBossRush) {
+        bossSpawnCount++;
+        if (bossSpawnCount % 4 === 0) {
+          // Mega Boss Formation Wave
+          const isPteroWave = bossSpawnCount % 8 === 0;
+          if (isPteroWave) {
+            obstacles.push({ type: 'ptero', isBoss: true, x: GAME_WIDTH + 24, y: GROUND_Y - 46, w: 66, h: 32, wingTimer: 0, wingFrame: 0, nearMissChecked: false });
+          } else {
+            obstacles.push({ type: 'cactus', isBoss: true, isLarge: true, count: 3, singleW: 24, gap: 3, onCeiling: false, x: GAME_WIDTH + 24, y: GROUND_Y - 58, w: 78, h: 58, nearMissChecked: false });
+          }
+          sound.playBossWave();
+          spawnTimer = mode.minGapBase + currentSpeed * 18 + 90;
+          return;
+        }
+      }
+
+      const canSpawnPtero = score >= mode.pteroScore && Math.random() < mode.pteroChance;
       if (canSpawnPtero) {
         const levels = currentModeKey === 'extreme'
           ? [GROUND_Y - 26, GROUND_Y - 46]
@@ -821,17 +887,29 @@
     }
 
     function getDinoHitbox() {
+      const s = MODES[currentModeKey].isShrink ? pulseScale : 1;
       if (dino.isDucking && dino.isGrounded) {
-        return { x: dino.x + 8, y: gravityDir === 1 ? GROUND_Y - 22 : CEIL_Y + 2, w: 42, h: 20 };
+        const w = 42 * s;
+        const h = 20 * s;
+        return { x: dino.x + 8, y: gravityDir === 1 ? GROUND_Y - h - 2 : CEIL_Y + 2, w, h };
       }
-      return { x: dino.x + 10, y: dino.y + 6, w: 26, h: 34 };
+      return { x: dino.x + 10, y: dino.y + 6, w: 26 * s, h: 34 * s };
+    }
+
+    function getObsHitbox(obs) {
+      const s = (MODES[currentModeKey].isShrink && !obs.isBoss) ? (2 - pulseScale) : 1;
+      const w = obs.w * s;
+      const h = obs.h * s;
+      const y = obs.type === 'cactus' && !obs.onCeiling ? (GROUND_Y - h) : obs.y;
+      return { x: obs.x, y, w, h, scale: s };
     }
 
     function checkCollision(obs) {
       if (isInvincible || MODES[currentModeKey].isZen) return false;
       const d = getDinoHitbox();
+      const o = getObsHitbox(obs);
       const pad = obs.type === 'ptero' ? 4 : 3;
-      return d.x < obs.x + obs.w - pad && d.x + d.w > obs.x + pad && d.y < obs.y + obs.h - pad && d.y + d.h > obs.y + pad;
+      return d.x < o.x + o.w - pad && d.x + d.w > o.x + pad && d.y < o.y + o.h - pad && d.y + d.h > o.y + pad;
     }
 
     function runBotAI() {
@@ -855,7 +933,7 @@
       const ttcFront = distFront / Math.max(0.1, currentSpeed);
       const ttcBack = (nearest.x + nearest.w - dinoLeft) / Math.max(0.1, currentSpeed);
       const airTimeTotal = Math.abs((2 * mode.jumpVel) / mode.gravity);
-      const jumpTriggerTtc = Math.min(11.5, airTimeTotal * 0.24 + 2.5);
+      const jumpTriggerTtc = Math.min(12.5, airTimeTotal * 0.25 + 2.8);
 
       const isPtero = nearest.type === 'ptero';
       const pteroBottom = nearest.y + nearest.h;
@@ -910,6 +988,16 @@
       chaosTimer = 0;
       chaosGravityMul = 1;
       gravityDir = 1;
+
+      bossWave = 1;
+      bossMaxHp = 100;
+      bossHp = 100;
+      bossSpawnCount = 0;
+      windForce = 0;
+      windTimer = 0;
+      rhythmPhase = 0;
+      pulseScale = 1;
+
       lastMilestone = 0;
       lastToastMilestone = 0;
       flashTimer = 0;
@@ -934,6 +1022,7 @@
 
       hudScore.textContent = '00000';
       hudCombo.textContent = '0';
+      setSpeedMultiplier(speedMultiplier, 'sync');
       applyThemeVisuals();
     }
 
@@ -941,6 +1030,15 @@
       if (gameState === 'IDLE' || gameState === 'GAMEOVER') { startGame(); return; }
       const mode = MODES[currentModeKey];
       if (gameState !== 'PLAYING') return;
+
+      if (mode.isRhythm && Math.sin(rhythmPhase) > 0.72) {
+        combo += 2;
+        distance += 2000;
+        hudCombo.textContent = String(combo);
+        spawnFloatingText(`BEAT x${combo}`, dino.x + 28, dino.y - 12, '#c084fc');
+        spawnShockwave(dino.x + 20, GROUND_Y, '#c084fc', 42);
+        sound.playBeatHit();
+      }
 
       if (mode.isGravityFlip) {
         gravityDir *= -1;
@@ -977,7 +1075,7 @@
       if (score > highScore) {
         highScore = score;
         hudHi.textContent = String(highScore).padStart(5, '0');
-        try { localStorage.setItem('trex_sprint_inf_hi', String(highScore)); } catch (e) {}
+        try { localStorage.setItem('trex_sprint_sing_hi', String(highScore)); } catch (e) {}
       }
     }
 
@@ -1021,9 +1119,9 @@
     mobileDuckBtn.addEventListener('pointerleave', () => { keys.down = false; dino.isDucking = false; });
 
     // =========================================================================
-    // 9. Dynamic Sub-stepping Physics Engine (Safe up to 10000x)
+    // 9. Adaptive Space-Time Stepping Engine (0.01x ~ 1,000,000x)
     // =========================================================================
-    function stepSimulation(stepFrames) {
+    function stepSimulation(stepFrames, timeScaleFactor) {
       if (gameState !== 'PLAYING') return;
       const mode = MODES[currentModeKey];
 
@@ -1039,11 +1137,31 @@
         }
       }
 
+      if (mode.isWindstorm) {
+        windTimer += stepFrames;
+        if (windTimer >= 220) {
+          windTimer = 0;
+          windForce = (Math.random() - 0.5) * 4.5;
+          specialHudBadge.textContent = windForce >= 0 ? `TAILWIND +${windForce.toFixed(1)}` : `HEADWIND ${windForce.toFixed(1)}`;
+        }
+      }
+
+      if (mode.isRhythm) {
+        rhythmPhase += stepFrames * 0.14;
+      }
+
+      if (mode.isShrink) {
+        pulseScale = 0.72 + 0.36 * Math.abs(Math.sin(distance * 0.0045));
+      } else {
+        pulseScale = 1;
+      }
+
       if (currentSpeed < mode.maxSpeed) {
         currentSpeed += mode.accel * stepFrames;
       }
 
-      const moveDist = currentSpeed * stepFrames;
+      const windAdj = mode.isWindstorm ? windForce * 0.25 : 0;
+      const moveDist = Math.max(0.2, currentSpeed + windAdj) * stepFrames;
       distance += moveDist;
       groundOffset = (groundOffset + moveDist) % GAME_WIDTH;
       mountainOffset = (mountainOffset + moveDist * 0.14) % GAME_WIDTH;
@@ -1052,6 +1170,17 @@
       if (newScore > score) {
         score = newScore;
         hudScore.textContent = String(score).padStart(5, '0');
+
+        if (mode.isBossRush) {
+          bossHp = Math.max(0, bossMaxHp - (score % 250) * 0.4);
+          if (score > 0 && score % 250 === 0) {
+            bossWave++;
+            bossMaxHp += 40;
+            bossHp = bossMaxHp;
+            showToast(`👾 BOSS WAVE ${bossWave} INCOMING!`);
+          }
+          specialHudBadge.textContent = `WAVE ${bossWave} · HP ${Math.ceil(bossHp)}%`;
+        }
 
         const milestone = Math.floor(score / 100) * 100;
         if (milestone > 0 && milestone > lastMilestone) {
@@ -1067,7 +1196,7 @@
           }
         }
 
-        if (!mode.isChaos) {
+        if (!mode.isChaos && !mode.forceNight) {
           const nightPhase = Math.floor(score / 700) % 2 === 1;
           if (nightPhase !== isNight) {
             isNight = nightPhase;
@@ -1076,7 +1205,6 @@
         }
       }
 
-      // Run AI every sub-step so 10000x never misses a jump
       runBotAI();
 
       const effGravity = mode.gravity * (mode.isChaos ? chaosGravityMul : 1) * gravityDir;
@@ -1127,13 +1255,12 @@
           if (obs.wingTimer >= 12) { obs.wingTimer = 0; obs.wingFrame = obs.wingFrame === 0 ? 1 : 0; }
         }
 
-        // Near-Miss +50 Combo Bonus
         if (!obs.nearMissChecked && obs.x + obs.w < dinoBox.x) {
           obs.nearMissChecked = true;
           const vDist = Math.abs((dinoBox.y + dinoBox.h) - obs.y);
           if (vDist < 42 && speedMultiplier <= 100) {
             combo++;
-            distance += 1000; // +50 score equivalent
+            distance += 1000;
             hudCombo.textContent = String(combo);
             spawnFloatingText(`+50 x${combo}`, dino.x + 28, dino.y - 6, '#fbbf24');
             sound.playNearMiss();
@@ -1188,18 +1315,21 @@
         const effectiveMultiplier = speedMultiplier * (mode.isHyper ? 5 : 1);
         const totalFrames = baseFrames * effectiveMultiplier;
 
-        // Safe dynamic sub-stepping cap so 10000x never freezes browser thread
+        // Adaptive Space-Time Stepping with strict per-frame budget cap
         const subSteps = Math.max(1, Math.min(360, Math.ceil(totalFrames / 0.5)));
         const stepFrames = totalFrames / subSteps;
+        const spaceTimeFactor = totalFrames / (subSteps * stepFrames || 1);
 
         for (let s = 0; s < subSteps; s++) {
-          stepSimulation(stepFrames);
+          stepSimulation(stepFrames, spaceTimeFactor);
           if (gameState !== 'PLAYING') break;
         }
 
+        lastStepsDisplay = subSteps;
         const pxPerSec = currentSpeed * effectiveMultiplier * 60;
         hudSpeed.textContent = `${pxPerSec >= 1000 ? Math.round(pxPerSec).toLocaleString() : pxPerSec.toFixed(1)} px/s`;
-        subStepText.textContent = `Sub-step: ${subSteps}`;
+        hudSteps.textContent = String(subSteps);
+        subStepText.textContent = effectiveMultiplier > 360 ? `Space-Time: ${Math.round(effectiveMultiplier / subSteps).toLocaleString()}x/step` : `Sub-step: ${subSteps}`;
         if (mode.isBot) aiStateText.textContent = currentAiState;
       }
 
@@ -1208,9 +1338,9 @@
       if (now - lastFpsTime >= 500) {
         hudFps.textContent = String(Math.round((fpsCounter * 1000) / (now - lastFpsTime)));
         hudTps.textContent = Math.round((tpsCounter * 1000) / (now - lastFpsTime)).toLocaleString();
+        lastFpsTime = now;
         fpsCounter = 0;
         tpsCounter = 0;
-        lastFpsTime = now;
       }
     }
 
@@ -1240,8 +1370,15 @@
       ctx.fillRect(Math.floor(x), Math.floor(y + 8 * s), 44 * s, 5 * s);
     }
 
-    function drawCactus(obs, color) {
-      ctx.fillStyle = color;
+    function drawCactus(obs, color, scale = 1) {
+      ctx.save();
+      if (scale !== 1) {
+        const anchorY = obs.onCeiling ? obs.y : GROUND_Y;
+        ctx.translate(obs.x + obs.w * 0.5, anchorY);
+        ctx.scale(scale, scale);
+        ctx.translate(-(obs.x + obs.w * 0.5), -anchorY);
+      }
+      ctx.fillStyle = obs.isBoss ? '#ef4444' : color;
       for (let i = 0; i < obs.count; i++) {
         const x = Math.floor(obs.x + i * (obs.singleW + obs.gap));
         const y = Math.floor(obs.y);
@@ -1258,10 +1395,16 @@
         ctx.fillRect(trunkX + trunkW, rightArmY, Math.floor((w - trunkW) / 2), 4);
         ctx.fillRect(x + w - 3, rightArmY - 8, 3, leftArmH);
       }
+      ctx.restore();
     }
 
-    function renderDinoSprite(x, y, isDucking, runFrame, color) {
+    function renderDinoSprite(x, y, isDucking, runFrame, color, scale = 1) {
       ctx.save();
+      if (scale !== 1) {
+        ctx.translate(x + 22, GROUND_Y);
+        ctx.scale(scale, scale);
+        ctx.translate(-(x + 22), -GROUND_Y);
+      }
       if (gravityDir === -1) {
         ctx.translate(x + 22, y + 22);
         ctx.scale(1, -1);
@@ -1327,6 +1470,19 @@
       for (const c of clouds) drawCloud(c.x, c.y, c.s, cloudColor);
       drawMountains(mountainColor);
 
+      // Rhythm mode beat pulse ring
+      if (MODES[currentModeKey].isRhythm && gameState === 'PLAYING') {
+        const beat = Math.abs(Math.sin(rhythmPhase));
+        ctx.save();
+        ctx.globalAlpha = 0.14 + beat * 0.25;
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(dino.x + 22, GROUND_Y - 22, 18 + beat * 28, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       if (speedLines.length > 0) {
         ctx.lineWidth = 1.6;
         for (const l of speedLines) {
@@ -1340,7 +1496,6 @@
         ctx.globalAlpha = 1;
       }
 
-      // Ground (and Ceiling line for Gravity Flip mode)
       ctx.fillStyle = fgColor;
       ctx.fillRect(0, GROUND_Y, GAME_WIDTH, 1.5);
       if (MODES[currentModeKey].isGravityFlip) {
@@ -1373,19 +1528,23 @@
       ctx.globalAlpha = 1;
 
       for (const obs of obstacles) {
-        if (obs.type === 'cactus') drawCactus(obs, fgColor);
-        else drawPixelMatrix(ctx, obs.wingFrame === 0 ? PTERO_1 : PTERO_2, obs.x, obs.y, 1.9, fgColor);
-        if (showHitbox) { ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1; ctx.strokeRect(obs.x, obs.y, obs.w, obs.h); }
+        const oBox = getObsHitbox(obs);
+        if (obs.type === 'cactus') drawCactus(obs, fgColor, oBox.scale);
+        else {
+          const pScale = obs.isBoss ? 2.8 : 1.9;
+          drawPixelMatrix(ctx, obs.wingFrame === 0 ? PTERO_1 : PTERO_2, obs.x, obs.y, pScale, obs.isBoss ? '#f43f5e' : fgColor);
+        }
+        if (showHitbox) { ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1; ctx.strokeRect(oBox.x, oBox.y, oBox.w, oBox.h); }
       }
 
       for (const a of afterimages) {
         ctx.save();
         ctx.globalAlpha = Math.max(0, a.alpha);
-        renderDinoSprite(a.x, a.y, a.isDucking, a.runFrame, a.color || fgColor);
+        renderDinoSprite(a.x, a.y, a.isDucking, a.runFrame, a.color || fgColor, a.scale || 1);
         ctx.restore();
       }
 
-      renderDinoSprite(dino.x, dino.y, dino.isDucking && dino.isGrounded && gameState === 'PLAYING', dino.runFrame, fgColor);
+      renderDinoSprite(dino.x, dino.y, dino.isDucking && dino.isGrounded && gameState === 'PLAYING', dino.runFrame, fgColor, MODES[currentModeKey].isShrink ? pulseScale : 1);
 
       if (showHitbox) {
         const hb = getDinoHitbox();
@@ -1403,8 +1562,20 @@
         ctx.restore();
       }
 
-      // Restore flip before drawing crisp HUD text inside canvas
       ctx.restore();
+
+      // Boss HP Bar inside canvas
+      if (MODES[currentModeKey].isBossRush && gameState === 'PLAYING') {
+        const barW = 190;
+        const barX = 16;
+        const barY = 16;
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.fillRect(barX, barY, barW, 8);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(barX, barY, barW * Math.max(0, bossHp / bossMaxHp), 8);
+        ctx.restore();
+      }
 
       ctx.save();
       ctx.font = '15px "Sprint", sans-serif';
